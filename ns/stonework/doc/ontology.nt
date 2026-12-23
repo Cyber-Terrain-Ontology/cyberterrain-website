@@ -1,9 +1,9 @@
 <https://cyberterrain.org/ns/stonework#> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://cyberterrain.org/ns/stonework#> <http://www.w3.org/2002/07/owl#versionIRI> <https://cyberterrain.org/ns/stonework/0.20.1> .
+<https://cyberterrain.org/ns/stonework#> <http://www.w3.org/2002/07/owl#versionIRI> <https://cyberterrain.org/ns/stonework/0.22.0> .
 <https://cyberterrain.org/ns/stonework#> <http://purl.org/dc/terms/creator> "Hohimer Intelligence Strategies LLC" .
 <https://cyberterrain.org/ns/stonework#> <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> .
 <https://cyberterrain.org/ns/stonework#> <http://www.w3.org/2000/01/rdf-schema#label> "STONEWORK"@en .
-<https://cyberterrain.org/ns/stonework#> <http://www.w3.org/2002/07/owl#versionInfo> "0.20.1" .
+<https://cyberterrain.org/ns/stonework#> <http://www.w3.org/2002/07/owl#versionInfo> "0.22.0" .
 # 
 # 
 # #################################################################
@@ -177,7 +177,16 @@ _:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://cyberterrain.org/ns/stonework#affected> <http://www.w3.org/2000/01/rdf-schema#range> <https://cyberterrain.org/ns/stonework#VersionedProduct> .
 <https://cyberterrain.org/ns/stonework#affected> <http://www.w3.org/2004/02/skos/core#definition> "Relates a vulnerability to a product version known to be affected by it." .
 <https://cyberterrain.org/ns/stonework#affected> <http://www.w3.org/2004/02/skos/core#prefLabel> "affected" .
+<https://cyberterrain.org/ns/stonework#affected> <http://www.w3.org/2004/02/skos/core#scopeNote> "Only a specific version. When a source names the affected versions as a span (NVD's version bounds), or names the product with no version at all (every version), record it with stonework:affectedVersionRange, not stonework:affected to the stonework:Product: a Product is not a version, and the two classes are disjoint."@en .
 <https://cyberterrain.org/ns/stonework#affected> <http://www.w3.org/2004/02/skos/core#scopeNote> "The range is a stonework:VersionedProduct individual whose IRI is derived deterministically from the CPE identifier. The product individual may be populated by a separate CPE ingest; references from CVE data precede that ingest and are resolved when CPE data is loaded." .
+# 
+# https://cyberterrain.org/ns/stonework#affectedVersionRange
+<https://cyberterrain.org/ns/stonework#affectedVersionRange> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://cyberterrain.org/ns/stonework#affectedVersionRange> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#Vulnerability> .
+<https://cyberterrain.org/ns/stonework#affectedVersionRange> <http://www.w3.org/2000/01/rdf-schema#range> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#affectedVersionRange> <http://www.w3.org/2004/02/skos/core#definition> "Relates a vulnerability to a span of a product's versions that it affects."@en .
+<https://cyberterrain.org/ns/stonework#affectedVersionRange> <http://www.w3.org/2004/02/skos/core#prefLabel> "affectedVersionRange"@en .
+<https://cyberterrain.org/ns/stonework#affectedVersionRange> <http://www.w3.org/2004/02/skos/core#scopeNote> "The counterpart of stonework:affected for spans: an installed version is affected when it lies within the range. Whether a version lies within it is worked out by the consumer, not asserted."@en .
 # 
 # https://cyberterrain.org/ns/stonework#affectsAsset
 <https://cyberterrain.org/ns/stonework#affectsAsset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -1359,6 +1368,16 @@ _:genid101 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#hasLikelihoodLevel> <http://www.w3.org/2004/02/skos/core#definition> "Relates a likelihood assessment to its qualitative ordinal level."@en .
 <https://cyberterrain.org/ns/stonework#hasLikelihoodLevel> <http://www.w3.org/2004/02/skos/core#prefLabel> "hasLikelihoodLevel"@en .
 # 
+# https://cyberterrain.org/ns/stonework#hasLoadOutcome
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://cyberterrain.org/ns/stonework#categorizedBy> .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#CyberActivity> .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/2000/01/rdf-schema#range> <https://cyberterrain.org/ns/stonework#LoadOutcome> .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/2004/02/skos/core#definition> "Relates an activity that loads or rebuilds data to what came of it."@en .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/2004/02/skos/core#prefLabel> "hasLoadOutcome"@en .
+<https://cyberterrain.org/ns/stonework#hasLoadOutcome> <http://www.w3.org/2004/02/skos/core#scopeNote> "A source's data is current as of the end of its latest load whose outcome is loaded or already current; a refused or failed load leaves the earlier date standing. Says how the activity went, not which activity it was: that is stonework:correspondsToStep."@en .
+# 
 # https://cyberterrain.org/ns/stonework#hasMalwareType
 <https://cyberterrain.org/ns/stonework#hasMalwareType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://cyberterrain.org/ns/stonework#hasMalwareType> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://cyberterrain.org/ns/stonework#categorizedBy> .
@@ -1375,6 +1394,16 @@ _:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#hasMalwareType> <http://www.w3.org/2004/02/skos/core#definition> "Relates a malware sample or family to one or more functional type classifications."@en .
 <https://cyberterrain.org/ns/stonework#hasMalwareType> <http://www.w3.org/2004/02/skos/core#prefLabel> "hasMalwareType"@en .
 <https://cyberterrain.org/ns/stonework#hasMalwareType> <http://www.w3.org/2004/02/skos/core#scopeNote> "A malware sample may have multiple types (e.g. a trojan that also acts as a downloader). Aligns with the STIX 2.1 malware-type open vocabulary."@en .
+# 
+# https://cyberterrain.org/ns/stonework#hasMappingRole
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://cyberterrain.org/ns/stonework#categorizedBy> .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#TechniqueMapping> .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/2000/01/rdf-schema#range> <https://cyberterrain.org/ns/stonework#MappingRole> .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/2004/02/skos/core#definition> "Relates a TechniqueMapping to what the technique does in the exploitation."@en .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/2004/02/skos/core#prefLabel> "hasMappingRole"@en .
+<https://cyberterrain.org/ns/stonework#hasMappingRole> <http://www.w3.org/2004/02/skos/core#scopeNote> "The source's own name for the role is kept in stonework:assertionRelationType."@en .
 # 
 # https://cyberterrain.org/ns/stonework#hasMember
 <https://cyberterrain.org/ns/stonework#hasMember> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -2539,6 +2568,14 @@ _:genid201 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 _:genid199 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#provenanceOf> <http://www.w3.org/2004/02/skos/core#definition> "Relates a Provenance record to the IntelligenceProduct or QualifiedAssertion whose origin or evidentiary basis it documents."@en .
 <https://cyberterrain.org/ns/stonework#provenanceOf> <http://www.w3.org/2004/02/skos/core#prefLabel> "provenanceOf"@en .
+# 
+# https://cyberterrain.org/ns/stonework#rangeOf
+<https://cyberterrain.org/ns/stonework#rangeOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://cyberterrain.org/ns/stonework#rangeOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#rangeOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#rangeOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://cyberterrain.org/ns/stonework#Product> .
+<https://cyberterrain.org/ns/stonework#rangeOf> <http://www.w3.org/2004/02/skos/core#definition> "Relates a version range to the product whose versions it spans."@en .
+<https://cyberterrain.org/ns/stonework#rangeOf> <http://www.w3.org/2004/02/skos/core#prefLabel> "rangeOf"@en .
 # 
 # https://cyberterrain.org/ns/stonework#redirectsTo
 <https://cyberterrain.org/ns/stonework#redirectsTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -3869,6 +3906,15 @@ _:genid247 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#marksAsRead> <http://www.w3.org/2004/02/skos/core#definition> "Whether a MailboxRule marks the messages it selects as read."@en .
 <https://cyberterrain.org/ns/stonework#marksAsRead> <http://www.w3.org/2004/02/skos/core#prefLabel> "marksAsRead"@en .
 # 
+# https://cyberterrain.org/ns/stonework#matchCriteria
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/2004/02/skos/core#definition> "The source's CPE 2.3 match string for this range, such as cpe:2.3:a:lighttpd:lighttpd:*:*:*:*:*:*:*:*."@en .
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/2004/02/skos/core#prefLabel> "matchCriteria"@en .
+<https://cyberterrain.org/ns/stonework#matchCriteria> <http://www.w3.org/2004/02/skos/core#scopeNote> "Named after NVD's criteria field. Its version field is usually a wildcard, the bounds being given separately."@en .
+# 
 # https://cyberterrain.org/ns/stonework#matchesKeyword
 <https://cyberterrain.org/ns/stonework#matchesKeyword> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://cyberterrain.org/ns/stonework#matchesKeyword> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#MailboxRule> .
@@ -4316,6 +4362,15 @@ _:genid263 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#sightingCount> <http://www.w3.org/2004/02/skos/core#definition> "The number of times the sighted object was observed."@en .
 <https://cyberterrain.org/ns/stonework#sightingCount> <http://www.w3.org/2004/02/skos/core#prefLabel> "sightingCount"@en .
 # 
+# https://cyberterrain.org/ns/stonework#sourceRelease
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#CyberActivity> .
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/ns/dcat#version> .
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/2004/02/skos/core#definition> "The release of a source that an activity found when it read it: a version, a commit, or a content hash, as the source identifies its releases."@en .
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/2004/02/skos/core#prefLabel> "sourceRelease"@en .
+<https://cyberterrain.org/ns/stonework#sourceRelease> <http://www.w3.org/2004/02/skos/core#scopeNote> "The source itself is the activity's stonework:hasInput. Not a sub-property of dcat:version, which describes the release itself ('ATT&CK v20.1 has version v20.1'); sourceRelease describes the activity that read it ('the night's ATT&CK load found v20.1')."@en .
+# 
 # https://cyberterrain.org/ns/stonework#srcPort
 <https://cyberterrain.org/ns/stonework#srcPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://cyberterrain.org/ns/stonework#srcPort> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#NetworkTraffic> .
@@ -4464,6 +4519,38 @@ _:genid263 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#version> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://cyberterrain.org/ns/stonework#version> <http://www.w3.org/2004/02/skos/core#definition> "The version string for this specific product release."@en .
 <https://cyberterrain.org/ns/stonework#version> <http://www.w3.org/2004/02/skos/core#prefLabel> "version"@en .
+# 
+# https://cyberterrain.org/ns/stonework#versionEndExcluding
+<https://cyberterrain.org/ns/stonework#versionEndExcluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://cyberterrain.org/ns/stonework#versionEndExcluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#versionEndExcluding> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#versionEndExcluding> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://cyberterrain.org/ns/stonework#versionEndExcluding> <http://www.w3.org/2004/02/skos/core#definition> "The version a range ends before: every version in it is lower than this one."@en .
+<https://cyberterrain.org/ns/stonework#versionEndExcluding> <http://www.w3.org/2004/02/skos/core#prefLabel> "versionEndExcluding"@en .
+# 
+# https://cyberterrain.org/ns/stonework#versionEndIncluding
+<https://cyberterrain.org/ns/stonework#versionEndIncluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://cyberterrain.org/ns/stonework#versionEndIncluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#versionEndIncluding> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#versionEndIncluding> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://cyberterrain.org/ns/stonework#versionEndIncluding> <http://www.w3.org/2004/02/skos/core#definition> "The last version in a range."@en .
+<https://cyberterrain.org/ns/stonework#versionEndIncluding> <http://www.w3.org/2004/02/skos/core#prefLabel> "versionEndIncluding"@en .
+# 
+# https://cyberterrain.org/ns/stonework#versionStartExcluding
+<https://cyberterrain.org/ns/stonework#versionStartExcluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://cyberterrain.org/ns/stonework#versionStartExcluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#versionStartExcluding> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#versionStartExcluding> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://cyberterrain.org/ns/stonework#versionStartExcluding> <http://www.w3.org/2004/02/skos/core#definition> "The version a range starts after: every version in it is higher than this one."@en .
+<https://cyberterrain.org/ns/stonework#versionStartExcluding> <http://www.w3.org/2004/02/skos/core#prefLabel> "versionStartExcluding"@en .
+# 
+# https://cyberterrain.org/ns/stonework#versionStartIncluding
+<https://cyberterrain.org/ns/stonework#versionStartIncluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://cyberterrain.org/ns/stonework#versionStartIncluding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://cyberterrain.org/ns/stonework#versionStartIncluding> <http://www.w3.org/2000/01/rdf-schema#domain> <https://cyberterrain.org/ns/stonework#VersionRange> .
+<https://cyberterrain.org/ns/stonework#versionStartIncluding> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://cyberterrain.org/ns/stonework#versionStartIncluding> <http://www.w3.org/2004/02/skos/core#definition> "The first version in a range."@en .
+<https://cyberterrain.org/ns/stonework#versionStartIncluding> <http://www.w3.org/2004/02/skos/core#prefLabel> "versionStartIncluding"@en .
 # 
 # https://cyberterrain.org/ns/stonework#vulnerabilityId
 <https://cyberterrain.org/ns/stonework#vulnerabilityId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
@@ -5312,6 +5399,17 @@ _:genid291 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#LikelihoodLevel> <http://www.w3.org/2004/02/skos/core#definition> "An ordinal classification of the assessed likelihood that a security outcome will occur."@en .
 <https://cyberterrain.org/ns/stonework#LikelihoodLevel> <http://www.w3.org/2004/02/skos/core#prefLabel> "Likelihood Level"@en .
 # 
+# https://cyberterrain.org/ns/stonework#LoadOutcome
+<https://cyberterrain.org/ns/stonework#LoadOutcome> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://cyberterrain.org/ns/stonework#LoadOutcome> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
+<https://cyberterrain.org/ns/stonework#LoadOutcome> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid292 .
+_:genid292 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#loadOutcomeScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:genid292 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid292 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://cyberterrain.org/ns/stonework#LoadOutcome> <http://www.w3.org/2004/02/skos/core#definition> "A classification of what an activity that loads or rebuilds data did."@en .
+<https://cyberterrain.org/ns/stonework#LoadOutcome> <http://www.w3.org/2004/02/skos/core#prefLabel> "Load Outcome"@en .
+# 
 # https://cyberterrain.org/ns/stonework#Location
 <https://cyberterrain.org/ns/stonework#Location> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#CyberEntity> .
@@ -5373,23 +5471,34 @@ _:genid291 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#MalwareType
 <https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid292 .
-_:genid292 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#malwareTypeScheme> .
+<https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid293 .
+_:genid293 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#malwareTypeScheme> .
 <https://cyberterrain.org/ns/stonework#malwareTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid292 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid292 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid293 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid293 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/2004/02/skos/core#definition> "A behavioral or functional classification of malware, describing what the malware does rather than what it is. Corresponds to the STIX 2.1 malware-type open vocabulary."@en .
 <https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/2004/02/skos/core#prefLabel> "Malware Type"@en .
 <https://cyberterrain.org/ns/stonework#MalwareType> <http://www.w3.org/2004/02/skos/core#scopeNote> "Instances (e.g., stonework:Ransomware, stonework:Trojan) are assigned via stonework:categorizedBy. A malware object may carry multiple types. The skos:notation value gives the STIX 2.1 wire-format string for aspirational round-trip export."@en .
 # 
+# https://cyberterrain.org/ns/stonework#MappingRole
+<https://cyberterrain.org/ns/stonework#MappingRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://cyberterrain.org/ns/stonework#MappingRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
+<https://cyberterrain.org/ns/stonework#MappingRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid294 .
+_:genid294 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#mappingRoleScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:genid294 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid294 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://cyberterrain.org/ns/stonework#MappingRole> <http://www.w3.org/2004/02/skos/core#definition> "A classification of what a technique does in the exploitation of a vulnerability or a kind of weakness."@en .
+<https://cyberterrain.org/ns/stonework#MappingRole> <http://www.w3.org/2004/02/skos/core#prefLabel> "Mapping Role"@en .
+# 
 # https://cyberterrain.org/ns/stonework#Markings
 <https://cyberterrain.org/ns/stonework#Markings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#Markings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#Markings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid293 .
-_:genid293 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#markingScheme> .
+<https://cyberterrain.org/ns/stonework#Markings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid295 .
+_:genid295 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#markingScheme> .
 <https://cyberterrain.org/ns/stonework#markingScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid293 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid293 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid295 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid295 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#Markings> <http://www.w3.org/2004/02/skos/core#definition> "Defines a data handling marking used to restrict or label how data can be shared or handled, such as TLP markings. Referenced by object_marking_refs or granular_markings."@en .
 <https://cyberterrain.org/ns/stonework#Markings> <http://www.w3.org/2004/02/skos/core#prefLabel> "Markings"@en .
 # 
@@ -5403,11 +5512,11 @@ _:genid293 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#MetricType
 <https://cyberterrain.org/ns/stonework#MetricType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#MetricType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#MetricType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid294 .
-_:genid294 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#metricTypeScheme> .
+<https://cyberterrain.org/ns/stonework#MetricType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid296 .
+_:genid296 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#metricTypeScheme> .
 <https://cyberterrain.org/ns/stonework#metricTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid294 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid294 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid296 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid296 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#MetricType> <http://www.w3.org/2004/02/skos/core#definition> "A controlled classification identifying the meaning and scale of a qualified metric observation."@en .
 <https://cyberterrain.org/ns/stonework#MetricType> <http://www.w3.org/2004/02/skos/core#prefLabel> "Metric Type"@en .
 # 
@@ -5437,11 +5546,11 @@ _:genid294 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#Motivation
 <https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid295 .
-_:genid295 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#motivationScheme> .
+<https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid297 .
+_:genid297 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#motivationScheme> .
 <https://cyberterrain.org/ns/stonework#motivationScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid295 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid295 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid297 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid297 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/2004/02/skos/core#definition> "The reason or driving force behind an adversary's decision to conduct an attack or operation."@en .
 <https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/2004/02/skos/core#prefLabel> "Motivation"@en .
 <https://cyberterrain.org/ns/stonework#Motivation> <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied via stonework:categorizedBy to ThreatActor, Campaign, or Operation individuals. Named individuals cover the STIX 2.1 attack-motivation open vocabulary. Custom motivations may be added as additional individuals."@en .
@@ -5519,11 +5628,11 @@ _:genid295 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#PaymentInstrument
 <https://cyberterrain.org/ns/stonework#PaymentInstrument> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#PaymentInstrument> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#PaymentInstrument> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid296 .
-_:genid296 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#paymentInstrumentScheme> .
+<https://cyberterrain.org/ns/stonework#PaymentInstrument> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid298 .
+_:genid298 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#paymentInstrumentScheme> .
 <https://cyberterrain.org/ns/stonework#paymentInstrumentScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid296 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid296 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid298 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid298 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#PaymentInstrument> <http://www.w3.org/2004/02/skos/core#definition> "A classification of the instrument or rail used to move value in a financial transaction."@en .
 <https://cyberterrain.org/ns/stonework#PaymentInstrument> <http://www.w3.org/2004/02/skos/core#prefLabel> "Payment Instrument"@en .
 # 
@@ -5569,11 +5678,11 @@ _:genid296 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#PlaybookType
 <https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid297 .
-_:genid297 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#playbookTypeScheme> .
+<https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid299 .
+_:genid299 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#playbookTypeScheme> .
 <https://cyberterrain.org/ns/stonework#playbookTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid297 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid297 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid299 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid299 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/2004/02/skos/core#definition> "A classification of what a Plan is for, from the CACAO playbook types."@en .
 <https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/2004/02/skos/core#prefLabel> "Playbook Type"@en .
 <https://cyberterrain.org/ns/stonework#PlaybookType> <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied via stonework:hasPlaybookType. The values are CACAO 2.0's playbook-type-ov. STONEWORK's Plan subclasses correspond: OperationPlan to attack, DetectionPlan to detection, InvestigationPlan to investigation, and ControlPlan to mitigation, prevention or remediation; engagement and notification have no subclass."@en .
@@ -5581,11 +5690,11 @@ _:genid297 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#PriorityLevel
 <https://cyberterrain.org/ns/stonework#PriorityLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#PriorityLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#PriorityLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid298 .
-_:genid298 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#priorityLevelScheme> .
+<https://cyberterrain.org/ns/stonework#PriorityLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid300 .
+_:genid300 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#priorityLevelScheme> .
 <https://cyberterrain.org/ns/stonework#priorityLevelScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid298 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid298 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid300 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid300 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#PriorityLevel> <http://www.w3.org/2004/02/skos/core#definition> "A classification of how urgently something should be worked, relative to other work."@en .
 <https://cyberterrain.org/ns/stonework#PriorityLevel> <http://www.w3.org/2004/02/skos/core#prefLabel> "Priority Level"@en .
 # 
@@ -5618,11 +5727,11 @@ _:genid298 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#ProductInstallation
 <https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#ComponentContext> .
-<https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid299 .
-_:genid299 <http://www.w3.org/2002/07/owl#onClass> <https://cyberterrain.org/ns/stonework#VersionedProduct> .
-_:genid299 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid299 <http://www.w3.org/2002/07/owl#onProperty> <https://cyberterrain.org/ns/stonework#installationOf> .
-_:genid299 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid301 .
+_:genid301 <http://www.w3.org/2002/07/owl#onClass> <https://cyberterrain.org/ns/stonework#VersionedProduct> .
+_:genid301 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid301 <http://www.w3.org/2002/07/owl#onProperty> <https://cyberterrain.org/ns/stonework#installationOf> .
+_:genid301 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents the most granular product identity level: not what software exists, but where and how it is installed. Multiple ProductInstallation individuals may reference the same VersionedProduct."@en .
 <https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/2004/02/skos/core#definition> "A specific installed instance of a VersionedProduct on a particular system or environment, as identified by a SWID tag or equivalent installation record."@en .
 <https://cyberterrain.org/ns/stonework#ProductInstallation> <http://www.w3.org/2004/02/skos/core#prefLabel> "Product Installation" .
@@ -5631,11 +5740,11 @@ _:genid299 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#ProductType
 <https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid300 .
-_:genid300 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#productTypeScheme> .
+<https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid302 .
+_:genid302 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#productTypeScheme> .
 <https://cyberterrain.org/ns/stonework#productTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid300 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid300 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid302 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid302 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/2004/02/skos/core#definition> "A classification of a product by its primary functional category within a system or architecture."@en .
 <https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/2004/02/skos/core#prefLabel> "Product Type"@en .
 <https://cyberterrain.org/ns/stonework#ProductType> <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied via stonework:hasProductType to Product individuals. Aligns with CPE component type designations. A product may have more than one type (e.g. an embedded OS is both firmware and operating-system)."@en .
@@ -5693,11 +5802,11 @@ _:genid300 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#ResourceLevel
 <https://cyberterrain.org/ns/stonework#ResourceLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#ResourceLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#ResourceLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid301 .
-_:genid301 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#resourceLevelScheme> .
+<https://cyberterrain.org/ns/stonework#ResourceLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid303 .
+_:genid303 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#resourceLevelScheme> .
 <https://cyberterrain.org/ns/stonework#resourceLevelScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid301 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid301 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid303 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid303 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#ResourceLevel> <http://www.w3.org/2004/02/skos/core#definition> "A classification of the organizational resources available to a threat actor."@en .
 <https://cyberterrain.org/ns/stonework#ResourceLevel> <http://www.w3.org/2004/02/skos/core#prefLabel> "Resource Level"@en .
 # 
@@ -5712,11 +5821,11 @@ _:genid301 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#ReviewFinding
 <https://cyberterrain.org/ns/stonework#ReviewFinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#ReviewFinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#ReviewFinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid302 .
-_:genid302 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#reviewFindingScheme> .
+<https://cyberterrain.org/ns/stonework#ReviewFinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid304 .
+_:genid304 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#reviewFindingScheme> .
 <https://cyberterrain.org/ns/stonework#reviewFindingScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid302 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid302 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid304 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid304 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#ReviewFinding> <http://www.w3.org/2004/02/skos/core#definition> "A classification of what a review found about the records it examined, relative to the investigation it is part of."@en .
 <https://cyberterrain.org/ns/stonework#ReviewFinding> <http://www.w3.org/2004/02/skos/core#prefLabel> "Review Finding"@en .
 # 
@@ -5738,11 +5847,11 @@ _:genid302 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#RiskLevel
 <https://cyberterrain.org/ns/stonework#RiskLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#RiskLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#RiskLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid303 .
-_:genid303 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#riskLevelScheme> .
+<https://cyberterrain.org/ns/stonework#RiskLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid305 .
+_:genid305 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#riskLevelScheme> .
 <https://cyberterrain.org/ns/stonework#riskLevelScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid303 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid303 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid305 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid305 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#RiskLevel> <http://www.w3.org/2004/02/skos/core#definition> "An ordinal classification of the assessed magnitude of a security risk."@en .
 <https://cyberterrain.org/ns/stonework#RiskLevel> <http://www.w3.org/2004/02/skos/core#prefLabel> "Risk Level"@en .
 # 
@@ -5770,11 +5879,11 @@ _:genid303 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#Sector
 <https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid304 .
-_:genid304 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#sectorScheme> .
+<https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid306 .
+_:genid306 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#sectorScheme> .
 <https://cyberterrain.org/ns/stonework#sectorScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid304 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid304 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid306 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid306 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/2004/02/skos/core#definition> "A broad division or category of economic activity, infrastructure, or society used for classification and targeting purposes."@en .
 <https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/2004/02/skos/core#prefLabel> "Sector"@en .
 <https://cyberterrain.org/ns/stonework#Sector> <http://www.w3.org/2004/02/skos/core#scopeNote> "Can represent both commercial industries and critical infrastructure sectors (e.g., from CISA or NIST frameworks)."@en .
@@ -5841,11 +5950,11 @@ _:genid304 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#SophisticationLevel
 <https://cyberterrain.org/ns/stonework#SophisticationLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#SophisticationLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#SophisticationLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid305 .
-_:genid305 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#sophisticationLevelScheme> .
+<https://cyberterrain.org/ns/stonework#SophisticationLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid307 .
+_:genid307 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#sophisticationLevelScheme> .
 <https://cyberterrain.org/ns/stonework#sophisticationLevelScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid305 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid305 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid307 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid307 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#SophisticationLevel> <http://www.w3.org/2004/02/skos/core#definition> "A classification of a threat actor's assessed technical sophistication."@en .
 <https://cyberterrain.org/ns/stonework#SophisticationLevel> <http://www.w3.org/2004/02/skos/core#prefLabel> "Sophistication Level"@en .
 # 
@@ -5872,6 +5981,13 @@ _:genid305 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#Technique> <http://www.w3.org/2004/02/skos/core#definition> "A reusable, prescribed method for achieving an objective, which may be instantiated as a concrete execution by an actor or system." .
 <https://cyberterrain.org/ns/stonework#Technique> <http://www.w3.org/2004/02/skos/core#prefLabel> "Technique" .
 <https://cyberterrain.org/ns/stonework#Technique> <http://www.w3.org/2004/02/skos/core#scopeNote> "A method specification, not a plan: a Technique describes an approach ('access credential material in LSASS process memory') without prescribing an ordered, branched sequence of steps. Concrete step structure appears one level down, in a stonework:Procedure that realizes the Technique, or in a stonework:Playbook / stonework:OperationPlan that orchestrates several. An execution links to the Technique it performs directly with stonework:executionOf — no Procedure, Plan, or Step is required for the lightweight case. Technique is intentionally not a subclass of stones:AttackPattern: attack patterns such as CAPEC are abstract taxonomy entries, while Techniques are operationalized methods closer to execution. See stonework:CyberTechnique, stonework:AttackTechnique, stonework:DefendTechnique, and docs/technique-modeling.md." .
+# 
+# https://cyberterrain.org/ns/stonework#TechniqueMapping
+<https://cyberterrain.org/ns/stonework#TechniqueMapping> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://cyberterrain.org/ns/stonework#TechniqueMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#QualifiedAssertion> .
+<https://cyberterrain.org/ns/stonework#TechniqueMapping> <http://www.w3.org/2004/02/skos/core#definition> "A source's claim that a technique is used with a vulnerability, or with a kind of weakness, in a given role."@en .
+<https://cyberterrain.org/ns/stonework#TechniqueMapping> <http://www.w3.org/2004/02/skos/core#prefLabel> "Technique Mapping"@en .
+<https://cyberterrain.org/ns/stonework#TechniqueMapping> <http://www.w3.org/2004/02/skos/core#scopeNote> "The assertionSubject is a Vulnerability or a Weakness; the assertionObject is any AttackPattern; stonework:hasMappingRole gives the role; assertionRelationType keeps the source's own name for it. Provenance is required by the core shapes, because mappings from different sources must stay apart: there is no direct shortcut property. Agreement or disagreement with a mapping is a stonework:Opinion of it, with its author (stonework:createdBy) and what it rests on (stonework:hasProvenance), not a second copy. A source that gives no role is recorded as a plain QualifiedAssertion."@en .
 # 
 # https://cyberterrain.org/ns/stonework#Threat
 <https://cyberterrain.org/ns/stonework#Threat> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -5907,11 +6023,11 @@ _:genid305 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
 <https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Role> .
-<https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid306 .
-_:genid306 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#threatActorRoleScheme> .
+<https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid308 .
+_:genid308 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#threatActorRoleScheme> .
 <https://cyberterrain.org/ns/stonework#threatActorRoleScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid306 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid306 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid308 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid308 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2004/02/skos/core#definition> "A controlled role type describing the function played by a threat actor within a specific operation, campaign, or criminal organization."@en .
 <https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2004/02/skos/core#prefLabel> "Threat Actor Role"@en .
 <https://cyberterrain.org/ns/stonework#ThreatActorRole> <http://www.w3.org/2004/02/skos/core#scopeNote> "A threat actor may play different roles across operations — a nation-state actor may be a sponsor in one campaign and a director in another. Use stonework:RoleAssignment for contextual modeling; stonework:playsRole is the context-free STIX-compatible projection."@en .
@@ -5919,11 +6035,11 @@ _:genid306 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#ThreatActorType
 <https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid307 .
-_:genid307 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#threatActorTypeScheme> .
+<https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid309 .
+_:genid309 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#threatActorTypeScheme> .
 <https://cyberterrain.org/ns/stonework#threatActorTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid307 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid307 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid309 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid309 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/2004/02/skos/core#definition> "A classification of a threat actor by their organizational form, affiliation, or primary mode of operation."@en .
 <https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/2004/02/skos/core#prefLabel> "Threat Actor Type"@en .
 <https://cyberterrain.org/ns/stonework#ThreatActorType> <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied via stonework:categorizedBy to ThreatActor individuals. A threat actor may have multiple types. Aligns with the STIX 2.1 threat-actor-type open vocabulary."@en .
@@ -5946,11 +6062,11 @@ _:genid307 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://cyberterrain.org/ns/stonework#TransactionType
 <https://cyberterrain.org/ns/stonework#TransactionType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#TransactionType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#Category> .
-<https://cyberterrain.org/ns/stonework#TransactionType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid308 .
-_:genid308 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#transactionTypeScheme> .
+<https://cyberterrain.org/ns/stonework#TransactionType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid310 .
+_:genid310 <http://www.w3.org/2002/07/owl#hasValue> <https://cyberterrain.org/ns/stonework#transactionTypeScheme> .
 <https://cyberterrain.org/ns/stonework#transactionTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-_:genid308 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
-_:genid308 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid310 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid310 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://cyberterrain.org/ns/stonework#TransactionType> <http://www.w3.org/2004/02/skos/core#definition> "A classification of a financial transaction by the kind of movement it represents."@en .
 <https://cyberterrain.org/ns/stonework#TransactionType> <http://www.w3.org/2004/02/skos/core#prefLabel> "Transaction Type"@en .
 # 
@@ -6003,6 +6119,15 @@ _:genid308 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#VariableBinding> <http://www.w3.org/2004/02/skos/core#prefLabel> "Variable Binding" .
 <https://cyberterrain.org/ns/stonework#VariableBinding> <http://www.w3.org/2004/02/skos/core#scopeNote> "Names the Variable with stonework:bindingOf, the execution that bound it with stonework:boundIn (a Step's execution for an output, the run itself for an input supplied when it starts), and the value with stonework:boundTo (an individual) or stonework:boundToLiteral (a scalar). An execution that received the value records it with stonework:usedBinding. A Step executed several times in one run, as in a retry loop, binds its output Variables once per execution. In P-Plan the run's own entity carries p-plan:correspondsToVariable; a binding does the same for literal values, which cannot carry properties, and treats individuals the same way. In PROV terms a binding is an Entity generated by the execution it is boundIn and used by those that record it with usedBinding."@en .
 # 
+# https://cyberterrain.org/ns/stonework#VersionRange
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#CyberEntity> .
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/2004/02/skos/core#definition> "A span of one product's versions, bounded below, above, both or neither, as a source states it."@en .
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/2004/02/skos/core#prefLabel> "Version Range"@en .
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/2004/02/skos/core#scopeNote> "A range says nothing about configurations: a source's statement that a product is vulnerable only when running on, or with, another product (NVD's AND nodes) is not represented."@en .
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/2004/02/skos/core#scopeNote> "A range with no bounds is every version of the product the source names. The bounds are version strings exactly as the source gives them; STONEWORK does not define how versions order, which differs by product (1.4.58, 8.2p1, 2024.1-rc2). A consumer compares them as the source does (NVD: segment by segment, numerically where both segments are numbers)."@en .
+<https://cyberterrain.org/ns/stonework#VersionRange> <http://www.w3.org/2004/02/skos/core#scopeNote> "stonework:matchCriteria keeps the source's full match string, whose other fields (update, edition, target software) can narrow the range further than its bounds do."@en .
+# 
 # https://cyberterrain.org/ns/stonework#VersionedProduct
 <https://cyberterrain.org/ns/stonework#VersionedProduct> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://cyberterrain.org/ns/stonework#VersionedProduct> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#CyberEntity> .
@@ -6016,7 +6141,7 @@ _:genid308 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#Vulnerability> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://cyberterrain.org/ns/stonework#SecurityCondition> .
 <https://cyberterrain.org/ns/stonework#Vulnerability> <http://www.w3.org/2004/02/skos/core#definition> "A flaw or weakness in software, hardware, firmware, or system architecture that can be exploited by a threat actor to compromise confidentiality, integrity, or availability."@en .
 <https://cyberterrain.org/ns/stonework#Vulnerability> <http://www.w3.org/2004/02/skos/core#prefLabel> "Vulnerability" .
-<https://cyberterrain.org/ns/stonework#Vulnerability> <http://www.w3.org/2004/02/skos/core#scopeNote> "Represents specific exploitable instances (e.g., CVE-identified vulnerabilities) rather than weakness classes — those are modeled as stonework:Weakness. A Vulnerability is linked to its root Weakness via stonework:hasWeakness, to affected products via stonework:affected, to its fix via stonework:fixedInProduct, and to exploiting malware or actors via stonework:exploits. Aligns with D3FEND Vulnerability and NVD CVE."@en .
+<https://cyberterrain.org/ns/stonework#Vulnerability> <http://www.w3.org/2004/02/skos/core#scopeNote> "Represents specific exploitable instances (e.g., CVE-identified vulnerabilities) rather than weakness classes — those are modeled as stonework:Weakness. A Vulnerability is linked to its root Weakness via stonework:hasWeakness, to affected product versions via stonework:affected and to affected spans of versions via stonework:affectedVersionRange, to its fix via stonework:fixedInProduct, and to exploiting malware or actors via stonework:exploits. Aligns with D3FEND Vulnerability and NVD CVE."@en .
 # 
 # https://cyberterrain.org/ns/stonework#VulnerabilityAssessment
 <https://cyberterrain.org/ns/stonework#VulnerabilityAssessment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -7813,6 +7938,53 @@ _:genid308 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#likelihoodLevelUnlikely> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#likelihoodLevelScheme> .
 <https://cyberterrain.org/ns/stonework#likelihoodLevelUnlikely> <http://www.w3.org/2004/02/skos/core#prefLabel> "Unlikely"@en .
 # 
+# https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#LoadOutcome> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/2004/02/skos/core#notation> "already-current" .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/2004/02/skos/core#definition> "The source had nothing newer than what was loaded before."@en .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#loadOutcomeScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeAlreadyCurrent> <http://www.w3.org/2004/02/skos/core#prefLabel> "Already Current"@en .
+# 
+# https://cyberterrain.org/ns/stonework#loadOutcomeFailed
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#LoadOutcome> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/2004/02/skos/core#notation> "failed" .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/2004/02/skos/core#definition> "The activity ran and did not finish its work."@en .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#loadOutcomeScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeFailed> <http://www.w3.org/2004/02/skos/core#prefLabel> "Failed"@en .
+# 
+# https://cyberterrain.org/ns/stonework#loadOutcomeLoaded
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#LoadOutcome> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/2004/02/skos/core#notation> "loaded" .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/2004/02/skos/core#definition> "There was something new to bring in, and it was: a source's new release was loaded, or links derived from the sources were rebuilt."@en .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#loadOutcomeScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeLoaded> <http://www.w3.org/2004/02/skos/core#prefLabel> "Loaded"@en .
+# 
+# https://cyberterrain.org/ns/stonework#loadOutcomeRefused
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#LoadOutcome> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/2004/02/skos/core#notation> "refused" .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/2004/02/skos/core#definition> "The source changed in a way the load has not been checked against, such as a new schema version, so the data was left as it was."@en .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#loadOutcomeScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeRefused> <http://www.w3.org/2004/02/skos/core#prefLabel> "Refused"@en .
+# 
+# https://cyberterrain.org/ns/stonework#loadOutcomeScheme
+<https://cyberterrain.org/ns/stonework#loadOutcomeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeScheme> <http://purl.org/dc/terms/title> "STONEWORK Load Outcome Scheme"@en .
+<https://cyberterrain.org/ns/stonework#loadOutcomeScheme> <http://purl.org/dc/terms/isPartOf> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#loadOutcomeScheme> <http://www.w3.org/2004/02/skos/core#definition> "The controlled vocabulary of what came of a load."@en .
+<https://cyberterrain.org/ns/stonework#loadOutcomeScheme> <http://www.w3.org/2004/02/skos/core#prefLabel> "STONEWORK Load Outcome Scheme"@en .
+# 
 # https://cyberterrain.org/ns/stonework#malwareTypeScheme
 <https://cyberterrain.org/ns/stonework#malwareTypeScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
 <https://cyberterrain.org/ns/stonework#malwareTypeScheme> <http://purl.org/dc/terms/title> "STONEWORK Malware Type Scheme"@en .
@@ -7820,6 +7992,43 @@ _:genid308 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://cyberterrain.org/ns/stonework#malwareTypeScheme> <http://purl.org/dc/terms/source> <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html> .
 <https://cyberterrain.org/ns/stonework#malwareTypeScheme> <http://www.w3.org/2004/02/skos/core#definition> "The controlled vocabulary of malware behavioral and functional types."@en .
 <https://cyberterrain.org/ns/stonework#malwareTypeScheme> <http://www.w3.org/2004/02/skos/core#prefLabel> "STONEWORK Malware Type Scheme"@en .
+# 
+# https://cyberterrain.org/ns/stonework#mappingRoleExploitation
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#MappingRole> .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/2004/02/skos/core#notation> "exploitation-technique" .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/2004/02/skos/core#definition> "The technique is how the vulnerability is exploited."@en .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#mappingRoleScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleExploitation> <http://www.w3.org/2004/02/skos/core#prefLabel> "Exploitation Technique"@en .
+# 
+# https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#MappingRole> .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/2004/02/skos/core#notation> "primary-impact" .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/2004/02/skos/core#definition> "The technique is what exploiting the vulnerability gives the attacker directly."@en .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#mappingRoleScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRolePrimaryImpact> <http://www.w3.org/2004/02/skos/core#prefLabel> "Primary Impact"@en .
+# 
+# https://cyberterrain.org/ns/stonework#mappingRoleScheme
+<https://cyberterrain.org/ns/stonework#mappingRoleScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleScheme> <http://purl.org/dc/terms/title> "STONEWORK Mapping Role Scheme"@en .
+<https://cyberterrain.org/ns/stonework#mappingRoleScheme> <http://purl.org/dc/terms/isPartOf> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleScheme> <http://www.w3.org/2004/02/skos/core#definition> "The controlled vocabulary of the roles a technique plays in an exploitation, after the Center for Threat-Informed Defense."@en .
+<https://cyberterrain.org/ns/stonework#mappingRoleScheme> <http://www.w3.org/2004/02/skos/core#prefLabel> "STONEWORK Mapping Role Scheme"@en .
+# 
+# https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cyberterrain.org/ns/stonework#MappingRole> .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/2004/02/skos/core#notation> "secondary-impact" .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/2004/02/skos/core#definition> "The technique is what the attacker does with the primary impact."@en .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#categoryScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/2004/02/skos/core#inScheme> <https://cyberterrain.org/ns/stonework#mappingRoleScheme> .
+<https://cyberterrain.org/ns/stonework#mappingRoleSecondaryImpact> <http://www.w3.org/2004/02/skos/core#prefLabel> "Secondary Impact"@en .
 # 
 # https://cyberterrain.org/ns/stonework#markingScheme
 <https://cyberterrain.org/ns/stonework#markingScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
