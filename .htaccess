@@ -1,4 +1,10 @@
 
+# Never serve repository or tooling files, even if a deploy uploads them.
+<IfModule mod_alias.c>
+RedirectMatch 404 "^/(\.git|\.github|\.claude|docs)(/|$)"
+RedirectMatch 404 "^/(\.gitignore|CLAUDE\.md|local-xdebuginfo\.php)$"
+</IfModule>
+
 # Ontology namespace: content negotiation for /ns/* (must run before WordPress)
 # Uses 303 redirects to avoid mod_dir/mod_rewrite ordering issues.
 # Pattern [^/.] matches bare names only (e.g. "stones"), not "stones.ttl" or "stones/doc/..."

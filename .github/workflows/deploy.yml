@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+# The job only reads the repository.
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -12,6 +16,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Don't write the job's token into .git/config: the whole checkout is uploaded.
+          persist-credentials: false
+
+      # SFTP-Deploy-Action 1.2.4 uploads the whole directory (`put -r`) and ignores its
+      # `exclude` input, so what mustn't be published is removed here, before the upload.
+      - name: Leave out what mustn't be published
+        run: rm -rf .git .github .gitignore docs CLAUDE.md local-xdebuginfo.php
 
       - name: Deploy via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
@@ -25,4 +37,3 @@ jobs:
           sftp_only: true
           args: '-o StrictHostKeyChecking=no'
           delete_remote_files: false
-          exclude: '.git*, wp-config.php, node_modules'
