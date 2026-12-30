@@ -7,11 +7,11 @@
 @base <https://cyberterrain.org/ns/stonework#> .
 
 <https://cyberterrain.org/ns/stonework#> rdf:type owl:Ontology ;
-                                          owl:versionIRI <https://cyberterrain.org/ns/stonework/0.22.0> ;
+                                          owl:versionIRI <https://cyberterrain.org/ns/stonework/0.24.2> ;
                                           <http://purl.org/dc/terms/creator> "Hohimer Intelligence Strategies LLC" ;
                                           <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> ;
                                           rdfs:label "STONEWORK"@en ;
-                                          owl:versionInfo "0.22.0" .
+                                          owl:versionInfo "0.24.2" .
 
 #################################################################
 #    Annotation properties
@@ -35,6 +35,10 @@
 
 ###  http://www.w3.org/2004/02/skos/core#altLabel
 <http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#closeMatch
+<http://www.w3.org/2004/02/skos/core#closeMatch> rdf:type owl:AnnotationProperty .
 
 
 ###  http://www.w3.org/2004/02/skos/core#definition
@@ -283,6 +287,15 @@ xsd:date rdf:type rdfs:Datatype .
                         <http://www.w3.org/2004/02/skos/core#scopeNote> "Distinct from stonework:mitigatesVulnerability, which addresses the vulnerability itself. Patching closes the way in; this course of action asks whether someone already came through it. A source that directs both, such as CISA's catalog entries that require forensic triage, gives two courses of action."@en .
 
 
+###  https://cyberterrain.org/ns/stonework#assessesVulnerability
+:assessesVulnerability rdf:type owl:ObjectProperty ;
+                       rdfs:domain :VulnerabilityAssessment ;
+                       rdfs:range :Vulnerability ;
+                       <http://www.w3.org/2004/02/skos/core#definition> "Relates a vulnerability assessment to a Vulnerability it judges the assessed entity against."@en ;
+                       <http://www.w3.org/2004/02/skos/core#prefLabel> "assessesVulnerability"@en ;
+                       <http://www.w3.org/2004/02/skos/core#scopeNote> "The assessed entity, such as a host, a service or a product, is the object of stonework:assessmentOf; this property names the vulnerability it was assessed for, and stonework:hasAffectedStatus records the judgment. It is deliberately not a subproperty of stonework:assessmentOf: the vulnerability is what the entity is measured against, not what is assessed. One check can test for several vulnerabilities at once, as a scanner check or a patch's applicability test does, so an assessment may name more than one."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#assessmentOf
 :assessmentOf rdf:type owl:ObjectProperty ;
               rdfs:domain :Assessment ;
@@ -424,6 +437,15 @@ xsd:date rdf:type rdfs:Datatype .
          <http://www.w3.org/2004/02/skos/core#definition> "The individual a Variable resolved to in one execution, e.g. the specific SecurityCondition a successful attempt produced."@en ;
          <http://www.w3.org/2004/02/skos/core#prefLabel> "boundTo" ;
          <http://www.w3.org/2004/02/skos/core#scopeNote> "Used when the bound value is an instance of a class rather than a scalar; see stonework:boundToLiteral for scalar bindings. Tested by stonework:guardType on a Transition. Since 0.12.0 the subject is a stonework:VariableBinding, not the Variable, so each execution has its own value."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#callsForCourseOfAction
+:callsForCourseOfAction rdf:type owl:ObjectProperty ;
+                        rdfs:domain :VulnerabilityAssessment ;
+                        rdfs:range :CourseOfAction ;
+                        <http://www.w3.org/2004/02/skos/core#definition> "Relates a vulnerability assessment to a CourseOfAction that would remedy what it found on the assessed entity, such as the patch a management agent reports the entity still needs."@en ;
+                        <http://www.w3.org/2004/02/skos/core#prefLabel> "callsForCourseOfAction"@en ;
+                        <http://www.w3.org/2004/02/skos/core#scopeNote> "Says that the course of action applies to this entity, not that it has been carried out: carrying it out is a stonework:SecurityActuation that stonework:appliesCountermeasure, and whether the entity is still affected is the assessment's stonework:hasAffectedStatus. Distinct from stonework:mitigatesVulnerability, which holds of the course of action wherever it is used; an assessment that calls for a course of action against a vulnerability it names with stonework:assessesVulnerability is expected to agree with it."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#categorizedBy
@@ -839,6 +861,15 @@ xsd:date rdf:type rdfs:Datatype .
          <http://www.w3.org/2004/02/skos/core#scopeNote> "Use for curated ThreatActor relationships where deliberate operational use is intended. As a subproperty of the open STIX-compatible stonework:uses relationship, employs assertions remain available to queries over the broader interoperability predicate."@en .
 
 
+###  https://cyberterrain.org/ns/stonework#escalatedTo
+:escalatedTo rdf:type owl:ObjectProperty ;
+             rdfs:domain :Alert ;
+             rdfs:range :Incident ;
+             <http://www.w3.org/2004/02/skos/core#definition> "Relates an Alert to an Incident it became part of."@en ;
+             <http://www.w3.org/2004/02/skos/core#prefLabel> "escalatedTo"@en ;
+             <http://www.w3.org/2004/02/skos/core#scopeNote> "Escalation is not a disposition: it goes alongside an stonework:AlertTriage whose disposition is true positive."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#evidencedBy
 :evidencedBy rdf:type owl:ObjectProperty ;
              rdfs:domain [ rdf:type owl:Class ;
@@ -961,11 +992,11 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://cyberterrain.org/ns/stonework#generatedFrom
 :generatedFrom rdf:type owl:ObjectProperty ;
-               rdfs:domain :Event ;
+               rdfs:domain :CyberActivity ;
                rdfs:range :DigitalArtifact ;
-               <http://www.w3.org/2004/02/skos/core#definition> "Links an Event to the raw record from which it was derived: a log, network traffic, or another artifact such as an EmailMessage whose Received headers record its route."@en ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Links an activity to the raw record from which it was derived: a log, network traffic, or another artifact such as an EmailMessage whose Received headers record its route."@en ;
                <http://www.w3.org/2004/02/skos/core#prefLabel> "generatedFrom"@en ;
-               <http://www.w3.org/2004/02/skos/core#scopeNote> "The Event keeps this link when an analyst later assigns it to a Step (stonework:correspondsToStep), so an execution found in evidence stays traceable to the record it came from. Name the record within the artifact with stonework:externalId on the Event, such as an audit-log record's identifier."@en .
+               <http://www.w3.org/2004/02/skos/core#scopeNote> "The Event keeps this link when an analyst later assigns it to a Step (stonework:correspondsToStep), so an execution found in evidence stays traceable to the record it came from. Any activity parsed from a system's own record has it, such as a stonework:AlertTriage imported from a SIEM's or SOAR's case history. Name the record within the artifact with stonework:externalId on the activity, such as an audit-log record's identifier."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#grantedTo
@@ -1044,6 +1075,31 @@ xsd:date rdf:type rdfs:Datatype .
                    rdfs:range :AffectedStatus ;
                    <http://www.w3.org/2004/02/skos/core#definition> "Relates a vulnerability assessment to the applicability judgment it records."@en ;
                    <http://www.w3.org/2004/02/skos/core#prefLabel> "hasAffectedStatus"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#hasAlertDisposition
+:hasAlertDisposition rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf :categorizedBy ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain :AlertTriage ;
+                     rdfs:range :AlertDisposition ;
+                     <http://www.w3.org/2004/02/skos/core#definition> "Relates an AlertTriage to what it decided."@en ;
+                     <http://www.w3.org/2004/02/skos/core#prefLabel> "hasAlertDisposition"@en ;
+                     <http://www.w3.org/2004/02/skos/core#scopeNote> "Functional per triage; the Alert's disposition changes through later triages, and its current one is from the triage that ended last."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#hasAlertSeverity
+:hasAlertSeverity rdf:type owl:ObjectProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( :Alert
+                                              :AlertTriage
+                                            )
+                              ] ;
+                  rdfs:range :SeverityLevel ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "Relates an Alert to the severity level its sensor gave it, in the sensor's own scheme, or an AlertTriage to the level the triager gave it."@en ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "hasAlertSeverity"@en ;
+                  <http://www.w3.org/2004/02/skos/core#scopeNote> "On the Alert, the sensor's level; on a triage, the triager's, as when an alert is downgraded, so neither is lost. Its place on STONEWORK's 0 to 100 scale comes through a stonework:SeverityMapping of the level. Not a subproperty of stonework:categorizedBy, because a level is not a stonework:Category."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#hasArtifact
@@ -1142,6 +1198,20 @@ xsd:date rdf:type rdfs:Datatype .
                        rdfs:range :IPAddress ;
                        <http://www.w3.org/2004/02/skos/core#definition> "Relates NetworkTraffic, or an activity observed on the network, to the destination IP address."@en ;
                        <http://www.w3.org/2004/02/skos/core#prefLabel> "hasDestinationAddress"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#hasDeviceType
+:hasDeviceType rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :categorizedBy ;
+               rdfs:domain [ rdf:type owl:Class ;
+                             owl:unionOf ( :Infrastructure
+                                           :PhysicalArtifact
+                                         )
+                           ] ;
+               rdfs:range :DeviceType ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Relates a device or system to the kind it is, by its role."@en ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "hasDeviceType"@en ;
+               <http://www.w3.org/2004/02/skos/core#scopeNote> "Not functional: one device can play several roles, such as a workstation that is also the HMI, or a firewall that is also the VPN server."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#hasEmail
@@ -1483,7 +1553,7 @@ xsd:date rdf:type rdfs:Datatype .
             rdf:type owl:FunctionalProperty ;
             rdfs:domain :CyberActivity ;
             rdfs:range :ExecutionOutcome ;
-            <http://www.w3.org/2004/02/skos/core#definition> "How an activity ended, as observed: succeeded, failed, timed out or interrupted."@en ;
+            <http://www.w3.org/2004/02/skos/core#definition> "How an activity ended, as observed: succeeded, failed, timed out, interrupted, or due and never started."@en ;
             <http://www.w3.org/2004/02/skos/core#prefLabel> "hasOutcome"@en ;
             <http://www.w3.org/2004/02/skos/core#scopeNote> "The observed fact, for any activity, including a raw record outside any plan, such as a failed sign-in. In a run of a Step with a stonework:outcomeVariable, that Variable's binding holds the same value. Why it ended so, as the source reports it, is stonework:outcomeDetail."@en .
 
@@ -2122,11 +2192,29 @@ xsd:date rdf:type rdfs:Datatype .
              <http://www.w3.org/2004/02/skos/core#prefLabel> "manifestsAs"@en .
 
 
+###  https://cyberterrain.org/ns/stonework#mapsLevel
+:mapsLevel rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :SeverityMapping ;
+           rdfs:range :SeverityLevel ;
+           <http://www.w3.org/2004/02/skos/core#definition> "Relates a SeverityMapping to the source's severity level it places on STONEWORK's scale."@en ;
+           <http://www.w3.org/2004/02/skos/core#prefLabel> "mapsLevel"@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#markingRef
 :markingRef rdf:type owl:ObjectProperty ;
             rdfs:range :Markings ;
             <http://www.w3.org/2004/02/skos/core#definition> "Reference to the Markings applied by this marking entry." ;
             <http://www.w3.org/2004/02/skos/core#prefLabel> "markingRef" .
+
+
+###  https://cyberterrain.org/ns/stonework#matchedIndicator
+:matchedIndicator rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Alert ;
+                  rdfs:range :Indicator ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "Relates an Alert raised by an indicator-matching rule to the Indicator that matched."@en ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "matchedIndicator"@en ;
+                  <http://www.w3.org/2004/02/skos/core#scopeNote> "The sensor's match, which triage may find wrong. That the indicator was seen is a stonework:Sighting, recorded when triage finds the alert a true positive."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#matchesSender
@@ -2219,6 +2307,7 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://cyberterrain.org/ns/stonework#mitigatesVulnerability
 :mitigatesVulnerability rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf :remediates ;
                         rdfs:domain :CourseOfAction ;
                         rdfs:range :Vulnerability ;
                         <http://www.w3.org/2004/02/skos/core#definition> "A CourseOfAction (patch, workaround, compensating control) addresses this Vulnerability. Distinct from stonework:mitigates (Countermeasure → AttackPattern)."@en ;
@@ -2231,6 +2320,15 @@ xsd:date rdf:type rdfs:Datatype .
            rdfs:domain :Note ;
            <http://www.w3.org/2004/02/skos/core#definition> "Relates a Note to the entities it annotates."@en ;
            <http://www.w3.org/2004/02/skos/core#prefLabel> "noteAbout"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#observedEvent
+:observedEvent rdf:type owl:ObjectProperty ;
+               rdfs:domain :SecurityObservation ;
+               rdfs:range :Event ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Relates a security observation to an Event it recorded, when the graph holds one, such as a firewall log entry loaded through the OCSF adapter."@en ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "observedEvent"@en ;
+               <http://www.w3.org/2004/02/skos/core#scopeNote> "Optional: most alerts have no Event record, and the observation carries what the sensor saw. Not functional: a sensor's summary of a burst of connections records several Events."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#observedIn
@@ -2535,6 +2633,15 @@ xsd:date rdf:type rdfs:Datatype .
               <http://www.w3.org/2004/02/skos/core#prefLabel> "provenanceOf"@en .
 
 
+###  https://cyberterrain.org/ns/stonework#raisedByRule
+:raisedByRule rdf:type owl:ObjectProperty ;
+              rdfs:domain :Alert ;
+              rdfs:range :DetectionRule ;
+              <http://www.w3.org/2004/02/skos/core#definition> "Relates an Alert to a DetectionRule that fired to raise it."@en ;
+              <http://www.w3.org/2004/02/skos/core#prefLabel> "raisedByRule"@en ;
+              <http://www.w3.org/2004/02/skos/core#scopeNote> "Not functional: a tool may merge several detections into one alert. A correlated alert names the correlation rule. Distinct from stonework:triggeredBy, which links a Plan to the Event or Incident that starts it."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#rangeOf
 :rangeOf rdf:type owl:ObjectProperty ,
                   owl:FunctionalProperty ;
@@ -2628,7 +2735,8 @@ xsd:date rdf:type rdfs:Datatype .
                                      )
                        ] ;
             <http://www.w3.org/2004/02/skos/core#definition> "Relates an entity that addresses or corrects a Vulnerability or Weakness to the condition it remediates."@en ;
-            <http://www.w3.org/2004/02/skos/core#prefLabel> "remediates" .
+            <http://www.w3.org/2004/02/skos/core#prefLabel> "remediates" ;
+            <http://www.w3.org/2004/02/skos/core#scopeNote> "stonework:mitigatesVulnerability, from a CourseOfAction such as a patch, is a subproperty. A reasoner reaches it through remediates; without one, as the CTI Encyclopedia is queried, ask for the path stonework:remediates|stonework:mitigatesVulnerability."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#reportedBy
@@ -3958,6 +4066,15 @@ xsd:date rdf:type rdfs:Datatype .
            <http://www.w3.org/2004/02/skos/core#prefLabel> "longitude"@en .
 
 
+###  https://cyberterrain.org/ns/stonework#mappingForVersion
+:mappingForVersion rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :SeverityMapping ;
+                   rdfs:range xsd:string ;
+                   <http://www.w3.org/2004/02/skos/core#definition> "A version of the product or specification a SeverityMapping holds for, such as an appliance's firmware release or CVSS 3.1."@en ;
+                   <http://www.w3.org/2004/02/skos/core#prefLabel> "mappingForVersion"@en ;
+                   <http://www.w3.org/2004/02/skos/core#scopeNote> "One value per version: vendors change their scales between versions, so a mapping says which it was made for."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#marksAsRead
 :marksAsRead rdf:type owl:DatatypeProperty ,
                       owl:FunctionalProperty ;
@@ -4448,6 +4565,26 @@ xsd:date rdf:type rdfs:Datatype .
           <http://www.w3.org/2004/02/skos/core#prefLabel> "severity"@en .
 
 
+###  https://cyberterrain.org/ns/stonework#severityLowerBound
+:severityLowerBound rdf:type owl:DatatypeProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain :SeverityMapping ;
+                    rdfs:range xsd:integer ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "The lowest point, from 0 to 100, of the band a SeverityMapping gives a level on STONEWORK's severity scale."@en ;
+                    <http://www.w3.org/2004/02/skos/core#prefLabel> "severityLowerBound"@en ;
+                    <http://www.w3.org/2004/02/skos/core#scopeNote> "Inclusive. A shape checks that it is no greater than stonework:severityUpperBound."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#severityUpperBound
+:severityUpperBound rdf:type owl:DatatypeProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain :SeverityMapping ;
+                    rdfs:range xsd:integer ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "The highest point, from 0 to 100, of the band a SeverityMapping gives a level on STONEWORK's severity scale."@en ;
+                    <http://www.w3.org/2004/02/skos/core#prefLabel> "severityUpperBound"@en ;
+                    <http://www.w3.org/2004/02/skos/core#scopeNote> "Inclusive."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#sightingCount
 :sightingCount rdf:type owl:DatatypeProperty ;
                rdfs:domain :Sighting ;
@@ -4752,7 +4889,7 @@ rdfs:Class rdf:type owl:Class .
           rdfs:subClassOf :PhysicalArtifact ;
           <http://www.w3.org/2004/02/skos/core#definition> "A physical device that effects a change in a physical process or plant — for example a valve, motor, relay, or servo — as distinct from a cyber security safeguard mechanism."@en ;
           <http://www.w3.org/2004/02/skos/core#prefLabel> "Actuator"@en ;
-          <http://www.w3.org/2004/02/skos/core#scopeNote> "Use for ICS and OT field devices that act on a physical process. Distinct from stonework:SecurityActuator, which is deployed infrastructure that applies a countermeasure. A PLC or motor starter is an Actuator; an EDR agent or firewall is a SecurityActuator. An ICS device that also runs processes and participates in networks may additionally be typed as stonework:Host."@en .
+          <http://www.w3.org/2004/02/skos/core#scopeNote> "Use for ICS and OT field devices that act on a physical process. Distinct from stonework:SecurityActuator, which is deployed infrastructure that applies a countermeasure. A PLC or motor starter is an Actuator; an EDR agent or firewall is a SecurityActuator. An ICS device that also runs processes and participates in networks may additionally be typed as stonework:Host. Its kind, such as PLC, safety controller or field I/O, is its stonework:hasDeviceType: the class says what the device is, the type what kind."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#AffectedStatus
@@ -4773,6 +4910,34 @@ rdfs:Class rdf:type owl:Class .
        <http://www.w3.org/2004/02/skos/core#definition> "Any entity that can act, perform actions, or be attributed responsibility in a cyber or sociotechnical context."@en ;
        <http://www.w3.org/2004/02/skos/core#prefLabel> "Agent" ;
        <http://www.w3.org/2004/02/skos/core#scopeNote> "Covers AI, human individuals, groups, organizations, and other actors (e.g. threat actors, vendors, government bodies). Used as the top-level superclass for identity-related objects in alignment with STIX Identity."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#Alert
+:Alert rdf:type owl:Class ;
+       rdfs:subClassOf :SecurityObservation ;
+       <http://www.w3.org/2004/02/skos/core#definition> "A Sensor's record that what it observed matched a DetectionRule, raised for a person's attention."@en ;
+       <http://www.w3.org/2004/02/skos/core#prefLabel> "Alert"@en ;
+       <http://www.w3.org/2004/02/skos/core#scopeNote> "A record in its own right, not a status on an Event: most alerts are false positives or benign, and the graph needn't hold an Event for what they saw. It inherits the sensor (stonework:madeBySensor), the observation window and the observables, and adds the rule that fired (stonework:raisedByRule), the indicator that matched (stonework:matchedIndicator), the sensor's own severity level (stonework:hasAlertSeverity), the Event it recorded when the graph holds one (stonework:observedEvent) and the Incident it became part of (stonework:escalatedTo). What triage decided is a history of stonework:AlertTriage activities, each with the Alert as stonework:hasInput: the current disposition is the one from the triage that ended last, and an Alert with none is untriaged. A triage that finds it a true positive may produce a stonework:Sighting citing it; a false positive leaves no Sighting. An Event is what happened, an Alert is a sensor saying look at this, and an Incident is a declaration that it was significant and adverse."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#AlertDisposition
+:AlertDisposition rdf:type owl:Class ;
+                  rdfs:subClassOf :Category ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty <http://www.w3.org/2004/02/skos/core#inScheme> ;
+                                    owl:hasValue :alertDispositionScheme
+                                  ] ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "What a triage of an Alert decided: true positive, benign, false positive, duplicate or inconclusive."@en ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "Alert Disposition"@en ;
+                  <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied with stonework:hasAlertDisposition on a stonework:AlertTriage. The verdict only: whether an alert is untriaged, under review or decided comes from its triages (none, one in progress, one ended), as OCSF keeps a finding's status apart from its verdict. Escalated is not a disposition but the Alert's stonework:escalatedTo, and downgraded is a triage's own stonework:hasAlertSeverity."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#AlertTriage
+:AlertTriage rdf:type owl:Class ;
+             rdfs:subClassOf :Process ;
+             <http://www.w3.org/2004/02/skos/core#definition> "An analyst's or tool's examination of one or more Alerts, ending in a disposition."@en ;
+             <http://www.w3.org/2004/02/skos/core#prefLabel> "Alert Triage"@en ;
+             <http://www.w3.org/2004/02/skos/core#scopeNote> "stonework:hasInput names the Alerts, stonework:performedBy who decided (a person, or a tool that closed it automatically), and stonework:startedAtTime and stonework:endedAtTime when; a triage with a start and no end is in progress. stonework:hasAlertDisposition is the verdict. A stonework:hasAlertSeverity on the triage is the triager's own level, as when an alert is downgraded; the sensor's stays on the Alert. Escalation is the Alert's stonework:escalatedTo, alongside a true-positive triage. A later triage supersedes an earlier one, as a later Review does, and the earlier stays as the record of the work. As the execution of a Step (stonework:correspondsToStep, stonework:partOfExecution), the plan's checks apply to it. A triage imported from a SIEM's or SOAR's case history is stonework:generatedFrom that record."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#Analysis
@@ -4985,7 +5150,7 @@ rdfs:Class rdf:type owl:Class .
                 rdfs:subClassOf :Mitigation ;
                 <http://www.w3.org/2004/02/skos/core#definition> "A specific, contextualized recommended action or set of steps to prevent or respond to a threat, attack, or incident."@en ;
                 <http://www.w3.org/2004/02/skos/core#prefLabel> "Course of Action"@en ;
-                <http://www.w3.org/2004/02/skos/core#scopeNote> "More prescriptive and situational than a general Mitigation — a CourseOfAction packages guidance for a specific threat context. Corresponds to the STIX 2.1 CourseOfAction SDO. General reusable controls (e.g. ATT&CK mitigations) are modeled as Mitigation; specific incident response actions are CourseOfAction."@en .
+                <http://www.w3.org/2004/02/skos/core#scopeNote> "More prescriptive and situational than a general Mitigation — a CourseOfAction packages guidance for a specific threat context. Corresponds to the STIX 2.1 CourseOfAction SDO. General reusable guidance, such as an ATT&CK mitigation, is a Mitigation; specific actions, such as an incident response step or a vendor patch for a product, are CourseOfAction. A general mitigation that a source types as a course of action, as STIX does ATT&CK's, is a CourseOfAction too, which is consistent since every CourseOfAction is a Mitigation. A CACAO playbook carried in a STIX course of action is a stonework:Playbook; the course of action that carries it is a CourseOfAction."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#CryptoAddress
@@ -5111,6 +5276,18 @@ rdfs:Class rdf:type owl:Class .
                <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied via stonework:deviationKind to Deviation individuals. Named individuals: skipped, wrong role, same agent, out of order, misused identity, wrong target."@en .
 
 
+###  https://cyberterrain.org/ns/stonework#DeviceType
+:DeviceType rdf:type owl:Class ;
+            rdfs:subClassOf :Category ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty <http://www.w3.org/2004/02/skos/core#inScheme> ;
+                              owl:hasValue :deviceTypeScheme
+                            ] ;
+            <http://www.w3.org/2004/02/skos/core#definition> "A kind of device or system, by the role it plays in an environment, such as a programmable logic controller, a human-machine interface or a data historian."@en ;
+            <http://www.w3.org/2004/02/skos/core#prefLabel> "Device Type"@en ;
+            <http://www.w3.org/2004/02/skos/core#scopeNote> "Applied with stonework:hasDeviceType to a particular device: a stonework:PhysicalArtifact (including an stonework:Actuator) or stonework:Infrastructure (including a stonework:Host). The class says what the device is, and the type says what kind: a PLC on a pump is an Actuator, usually a Host too, with the device type PLC. Covers the assets of MITRE ATT&CK for ICS (attack:Asset, a subclass), worded generally, since workstations, routers and firewalls are not only industrial; each concept's rdfs:seeAlso is ATT&CK's page for the asset. The same field OT asset inventories report as device type. Distinct from stonework:ProductType, which classifies product lines by CPE part, and from stonework:InfrastructureType, which classifies infrastructure by its role in an operation; where the two overlap, the concepts are linked by skos:closeMatch. Under reasoning, ATT&CK's asset individuals are in this scheme too, since attack:Asset is a subclass, each linked to its STONEWORK concept by skos:exactMatch; that is intended, and a tool listing the scheme's concepts for people to choose from should show STONEWORK's own, the ones in stonework:categoryScheme."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#DigitalArtifact
 :DigitalArtifact rdf:type owl:Class ;
                  rdfs:subClassOf :CyberEntity ;
@@ -5180,7 +5357,7 @@ rdfs:Class rdf:type owl:Class .
        rdfs:subClassOf :CyberActivity ;
        <http://www.w3.org/2004/02/skos/core#definition> "An atomic, observable occurrence in a system, network, or environment that has potential security relevance but has not yet been assessed or declared as an Incident."@en ;
        <http://www.w3.org/2004/02/skos/core#prefLabel> "Event"@en ;
-       <http://www.w3.org/2004/02/skos/core#scopeNote> "Represents the pre-triage state — a raw log entry, alert, or sensor observation. Distinguished from Incident by the absence of human or automated assessment declaring it significant and adverse. Useful for SIEM, log-based, and threat hunting use cases. An Event parsed from a record keeps the link to it (stonework:generatedFrom) and names who performed it (stonework:performedBy). When an analyst places it in a run (stonework:correspondsToStep, stonework:partOfExecution) it stays an Event: it is the execution of that Step without changing type, and its link to the record remains."@en .
+       <http://www.w3.org/2004/02/skos/core#scopeNote> "Represents what happened, in its pre-triage state, as a raw log entry records it: a connection, a download, a login. An alert about it is a stonework:Alert, a record of its own; the alert names the Event with stonework:observedEvent when the graph holds one. Distinguished from Incident by the absence of human or automated assessment declaring it significant and adverse. Useful for SIEM, log-based, and threat hunting use cases. An Event parsed from a record keeps the link to it (stonework:generatedFrom) and names who performed it (stonework:performedBy). When an analyst places it in a run (stonework:correspondsToStep, stonework:partOfExecution) it stays an Event: it is the execution of that Step without changing type, and its link to the record remains."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#ExecutionOutcome
@@ -5190,9 +5367,9 @@ rdfs:Class rdf:type owl:Class .
                                     owl:onProperty <http://www.w3.org/2004/02/skos/core#inScheme> ;
                                     owl:hasValue :executionOutcomeScheme
                                   ] ;
-                  <http://www.w3.org/2004/02/skos/core#definition> "How an execution of a Step or Plan, or any observed activity, ended: succeeded, failed, timed out or interrupted."@en ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "How an execution of a Step or Plan, or any observed activity, ended: succeeded, failed, timed out, interrupted or not started."@en ;
                   <http://www.w3.org/2004/02/skos/core#prefLabel> "Execution Outcome"@en ;
-                  <http://www.w3.org/2004/02/skos/core#scopeNote> "The value of a Step's stonework:outcomeVariable in a run, and of stonework:hasOutcome on any activity. Named individuals: succeeded, failed, timed out, interrupted. A timeout is kept apart from other failures, as CACAO reports it separately; interrupted (not in CACAO) is an activity that paused for something more, such as a further authentication step, and continues in another record."@en .
+                  <http://www.w3.org/2004/02/skos/core#scopeNote> "The value of a Step's stonework:outcomeVariable in a run, and of stonework:hasOutcome on any activity. Named individuals: succeeded, failed, timed out, interrupted, not started. A timeout is kept apart from other failures, as CACAO reports it separately; interrupted (not in CACAO) is an activity that paused for something more, such as a further authentication step, and continues in another record. Not started (not in CACAO) is an activity that was due on its target and never began there, such as a patch deployment that expired before it ran on a computer; a Step that a run simply skipped is still recorded by its absence."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#ExploitMaturity
@@ -5872,7 +6049,7 @@ rdfs:Class rdf:type owl:Class .
                   rdfs:subClassOf :CyberEntity ;
                   <http://www.w3.org/2004/02/skos/core#definition> "A discrete material object relevant to cyber operations — a device, appliance, plant component, or other physical artifact that can be observed, located, or acted upon."@en ;
                   <http://www.w3.org/2004/02/skos/core#prefLabel> "Physical Artifact"@en ;
-                  <http://www.w3.org/2004/02/skos/core#scopeNote> "Sibling of stonework:DigitalArtifact. Covers ICS and OT assets such as PLCs, RTUs, safety systems, and HMIs, as well as other tangible devices in a cyber-physical environment. An ICS device that runs processes and participates in networks may also be typed as stonework:Host. Distinct from stonework:Infrastructure, which groups resources used to conduct cyber operations."@en .
+                  <http://www.w3.org/2004/02/skos/core#scopeNote> "Sibling of stonework:DigitalArtifact. Covers ICS and OT assets such as PLCs, RTUs, safety systems, and HMIs, as well as other tangible devices in a cyber-physical environment. An ICS device that runs processes and participates in networks may also be typed as stonework:Host. Its kind, such as PLC, HMI or data historian, is its stonework:hasDeviceType. Distinct from stonework:Infrastructure, which groups resources used to conduct cyber operations."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#Plan
@@ -6132,7 +6309,7 @@ rdfs:Class rdf:type owl:Class .
                    rdfs:seeAlso <https://www.w3.org/TR/vocab-ssn/#SOSAActuation> ;
                    <http://www.w3.org/2004/02/skos/core#definition> "A specific cyber activity in which a deployed security mechanism changes the security state of one or more cyber entities."@en ;
                    <http://www.w3.org/2004/02/skos/core#prefLabel> "Security Actuation"@en ;
-                   <http://www.w3.org/2004/02/skos/core#scopeNote> "Use stonework:madeByActuator for the deployed mechanism, stonework:appliesCountermeasure for the safeguard or procedure being carried out, and stonework:actsOn for each affected entity. Unlike a Countermeasure specification, a SecurityActuation is an occurrence and may carry execution times and produced results. Inspired by SOSA sosa:Actuation without formally importing SOSA. The baseline SHACL profile requires madeByActuator at violation severity — the acting tool's own identity is always self-asserted and known at creation time — but only warns on a missing actsOn: the tooling that performed an actuation typically knows what it acted on in source-native terms (an IP, a hostname, a process ID) before that reference resolves to a canonical CyberEntity individual, the same resolution lag as stonework:RoleAssignment's roleContext or stonework:MetricObservation's metricFor. A SecurityActuation with no actsOn yet is incomplete, not malformed."@en .
+                   <http://www.w3.org/2004/02/skos/core#scopeNote> "Use stonework:madeByActuator for the deployed mechanism, stonework:appliesCountermeasure for the safeguard or procedure being carried out, and stonework:actsOn for each affected entity. Unlike a Countermeasure specification, a SecurityActuation is an occurrence and may carry execution times and produced results. Inspired by SOSA sosa:Actuation without formally importing SOSA. The baseline SHACL profile requires madeByActuator at violation severity — the acting tool's own identity is always self-asserted and known at creation time — but only warns on a missing actsOn: the tooling that performed an actuation typically knows what it acted on in source-native terms (an IP, a hostname, a process ID) before that reference resolves to a canonical CyberEntity individual, the same resolution lag as stonework:RoleAssignment's roleContext or stonework:MetricObservation's metricFor. A SecurityActuation with no actsOn yet is incomplete, not malformed. A deployment to many entities whose outcomes differ, such as a patch sent to many computers, is one SecurityActuation per entity, each with the deployment's stonework:externalId; one that was due on an entity and never ran there has stonework:hasOutcome stonework:executionOutcomeNotStarted."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#SecurityActuator
@@ -6158,7 +6335,7 @@ rdfs:Class rdf:type owl:Class .
                      rdfs:seeAlso <https://www.w3.org/TR/vocab-ssn/#SOSAObservation> ;
                      <http://www.w3.org/2004/02/skos/core#definition> "A time-bounded record produced by a security sensor or automated tool capturing one or more cyber observables witnessed in a monitored environment, together with frequency metadata."@en ;
                      <http://www.w3.org/2004/02/skos/core#prefLabel> "Security Observation"@en ;
-                     <http://www.w3.org/2004/02/skos/core#scopeNote> "Machine-produced intelligence: a sensor is not an analyst, but its output feeds the intelligence pipeline in the same way that SIGINT feeds human analysis. Key metadata: the time window the phenomenon was witnessed (first/last observed), how many times it was observed (number_observed), and which cyber observables were captured (hasObservable). Use stonework:madeBySensor to link to the producing stonework:Sensor. Distinct from stonework:Sighting, which records that a known CTI object (indicator, malware, threat actor) was seen; SecurityObservation is the raw sensor-layer record prior to attribution or indicator matching. Corresponds to STIX 2.1 observed-data SDO. Inspired by SOSA sosa:Observation — compatible in concept but does not formally import the SOSA ontology."@en .
+                     <http://www.w3.org/2004/02/skos/core#scopeNote> "Machine-produced intelligence: a sensor is not an analyst, but its output feeds the intelligence pipeline in the same way that SIGINT feeds human analysis. Key metadata: the time window the phenomenon was witnessed (first/last observed), how many times it was observed (number_observed), and which cyber observables were captured (hasObservable). Use stonework:madeBySensor to link to the producing stonework:Sensor. Distinct from stonework:Sighting, which records that a known CTI object (indicator, malware, threat actor) was seen; a plain SecurityObservation is the raw sensor-layer record prior to attribution or indicator matching, and a stonework:Alert is the observation that a rule matched, raised for triage. stonework:observedEvent names an Event the observation recorded, when the graph holds one. Corresponds to STIX 2.1 observed-data SDO. Inspired by SOSA sosa:Observation — compatible in concept but does not formally import the SOSA ontology."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#Sensor
@@ -6168,6 +6345,23 @@ rdfs:Class rdf:type owl:Class .
         <http://www.w3.org/2004/02/skos/core#definition> "A deployed system, appliance, agent, or network tap that collects data about digital artifacts, network activity, or adversary behavior for detection and investigation purposes."@en ;
         <http://www.w3.org/2004/02/skos/core#prefLabel> "Sensor" ;
         <http://www.w3.org/2004/02/skos/core#scopeNote> "Applies DetectionRules via stonework:usesRule. May be a software agent, physical appliance, virtual instance, or network sensor. Examples: IDS/IPS, SIEM collector, endpoint agent, network tap, honeypot, vulnerability scanner. An AI-driven sensor that crosses into autonomous decision-making may be additionally typed as stonework:AIAgent. Aligns with D3FEND Sensor. Inspired by SOSA sosa:Sensor — compatible in concept but does not formally import the SOSA ontology. Produces stonework:SecurityObservation instances via stonework:madeBySensor."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#SeverityLevel
+:SeverityLevel rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ,
+                               :CyberEntity ;
+               <http://www.w3.org/2004/02/skos/core#definition> "One level of a source's severity scale, such as an appliance vendor's High or CVSS's Critical."@en ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "Severity Level"@en ;
+               <http://www.w3.org/2004/02/skos/core#scopeNote> "Each source's levels are individuals in a skos:ConceptScheme of their own, with skos:prefLabel in as many languages as needed. Not a stonework:Category: the levels belong to the source's scheme, not STONEWORK's. A level's place on STONEWORK's severity scale, an integer from 0 (no severity) to 100, is a band given by a stonework:SeverityMapping, not by the level itself, so a mapping can be corrected without touching the records that use the level. STONEWORK ships CVSS's levels (stonework:cvssSeverityScheme). An alert's severity (how urgent its sensor thinks it is), a vulnerability's (technical severity) and an incident's (assessed impact) are different things: they share the scale so they can be compared, and each keeps its own property."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#SeverityMapping
+:SeverityMapping rdf:type owl:Class ;
+                 rdfs:subClassOf :QualifiedAssertion ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "A judgment that one source's severity level means a band on STONEWORK's severity scale, an integer from 0 (no severity) to 100."@en ;
+                 <http://www.w3.org/2004/02/skos/core#prefLabel> "Severity Mapping"@en ;
+                 <http://www.w3.org/2004/02/skos/core#scopeNote> "stonework:mapsLevel names the level, stonework:severityLowerBound and stonework:severityUpperBound the band (inclusive), and stonework:mappingForVersion the product or specification versions it holds for, since vendors change their scales. Bands are per source and need not be even. A mapping is someone's call, so stonework:hasProvenance says whose. A source that gives a number, as CVSS does, also has a point on the scale: a CVSS base score of 0.0 to 10.0, times ten."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#Sighting
@@ -6798,7 +6992,8 @@ rdfs:Class rdf:type owl:Class .
                      <http://www.w3.org/2004/02/skos/core#definition> "The stated product or version contains a fix for the vulnerability."@en ;
                      <http://www.w3.org/2004/02/skos/core#inScheme> :affectedStatusScheme ,
                                                                     :categoryScheme ;
-                     <http://www.w3.org/2004/02/skos/core#prefLabel> "Fixed"@en .
+                     <http://www.w3.org/2004/02/skos/core#prefLabel> "Fixed"@en ;
+                     <http://www.w3.org/2004/02/skos/core#scopeNote> "When a successful activity is what shows the entity fixed, such as a patch deployment that succeeded on it, that stonework:SecurityActuation stonework:hasOutput the assessment. A course of action that no longer applies to an entity is not evidence of a fix: it may never have applied."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#affectedStatusScheme
@@ -6842,6 +7037,70 @@ rdfs:Class rdf:type owl:Class .
                        <http://www.w3.org/2004/02/skos/core#inScheme> :affectedStatusScheme ,
                                                                       :categoryScheme ;
                        <http://www.w3.org/2004/02/skos/core#prefLabel> "Unknown"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#alertDispositionBenign
+:alertDispositionBenign rdf:type owl:NamedIndividual ,
+                                 <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                 :AlertDisposition ;
+                        <http://www.w3.org/2004/02/skos/core#notation> "benign" ;
+                        <http://www.w3.org/2004/02/skos/core#definition> "The rule matched correctly, but the activity is expected or authorized, such as a vulnerability scanner, an administrator's work or an authorized test."@en ;
+                        <http://www.w3.org/2004/02/skos/core#inScheme> :alertDispositionScheme ,
+                                                                       :categoryScheme ;
+                        <http://www.w3.org/2004/02/skos/core#prefLabel> "Benign"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#alertDispositionDuplicate
+:alertDispositionDuplicate rdf:type owl:NamedIndividual ,
+                                    <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                    :AlertDisposition ;
+                           <http://www.w3.org/2004/02/skos/core#notation> "duplicate" ;
+                           <http://www.w3.org/2004/02/skos/core#definition> "Another alert covers the same activity; the verdict is that alert's."@en ;
+                           <http://www.w3.org/2004/02/skos/core#inScheme> :alertDispositionScheme ,
+                                                                          :categoryScheme ;
+                           <http://www.w3.org/2004/02/skos/core#prefLabel> "Duplicate"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#alertDispositionFalsePositive
+:alertDispositionFalsePositive rdf:type owl:NamedIndividual ,
+                                        <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                        :AlertDisposition ;
+                               <http://www.w3.org/2004/02/skos/core#notation> "false-positive" ;
+                               <http://www.w3.org/2004/02/skos/core#definition> "The rule matched in error: the activity is not what the rule looks for."@en ;
+                               <http://www.w3.org/2004/02/skos/core#inScheme> :alertDispositionScheme ,
+                                                                              :categoryScheme ;
+                               <http://www.w3.org/2004/02/skos/core#prefLabel> "False positive"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#alertDispositionInconclusive
+:alertDispositionInconclusive rdf:type owl:NamedIndividual ,
+                                       <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                       :AlertDisposition ;
+                              <http://www.w3.org/2004/02/skos/core#notation> "inconclusive" ;
+                              <http://www.w3.org/2004/02/skos/core#definition> "The triage ended without a verdict, for lack of data. Not the same as untriaged, which is an alert with no triage."@en ;
+                              <http://www.w3.org/2004/02/skos/core#inScheme> :alertDispositionScheme ,
+                                                                             :categoryScheme ;
+                              <http://www.w3.org/2004/02/skos/core#prefLabel> "Inconclusive"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#alertDispositionScheme
+:alertDispositionScheme rdf:type owl:NamedIndividual ,
+                                 <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                        <http://purl.org/dc/terms/title> "STONEWORK Alert Disposition Scheme"@en ;
+                        <http://purl.org/dc/terms/isPartOf> :categoryScheme ;
+                        <http://www.w3.org/2004/02/skos/core#definition> "The controlled vocabulary of what a triage of an alert decided."@en ;
+                        <http://www.w3.org/2004/02/skos/core#prefLabel> "STONEWORK Alert Disposition Scheme"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#alertDispositionTruePositive
+:alertDispositionTruePositive rdf:type owl:NamedIndividual ,
+                                       <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                       :AlertDisposition ;
+                              <http://www.w3.org/2004/02/skos/core#notation> "true-positive" ;
+                              <http://www.w3.org/2004/02/skos/core#definition> "The activity the alert reports is what the rule looks for and is malicious or unauthorized."@en ;
+                              <http://www.w3.org/2004/02/skos/core#inScheme> :alertDispositionScheme ,
+                                                                             :categoryScheme ;
+                              <http://www.w3.org/2004/02/skos/core#prefLabel> "True positive"@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#authenticationFactorInherence
@@ -7272,6 +7531,140 @@ rdfs:Class rdf:type owl:Class .
              <http://www.w3.org/2004/02/skos/core#prefLabel> "US Dollar"@en .
 
 
+###  https://cyberterrain.org/ns/stonework#cvssSeverityCritical
+:cvssSeverityCritical rdf:type owl:NamedIndividual ,
+                               <http://www.w3.org/2004/02/skos/core#Concept> ,
+                               :SeverityLevel ;
+                      <http://www.w3.org/2004/02/skos/core#notation> "CRITICAL" ;
+                      <http://www.w3.org/2004/02/skos/core#definition> "A CVSS base score from 9.0 to 10.0."@en ;
+                      <http://www.w3.org/2004/02/skos/core#inScheme> :cvssSeverityScheme ;
+                      <http://www.w3.org/2004/02/skos/core#prefLabel> "Critical"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityCriticalMapping
+:cvssSeverityCriticalMapping rdf:type owl:NamedIndividual ,
+                                      :SeverityMapping ;
+                             :hasProvenance :cvssSeveritySpecification ;
+                             :mapsLevel :cvssSeverityCritical ;
+                             :mappingForVersion "3.0" ,
+                                                "3.1" ,
+                                                "4.0" ;
+                             :severityLowerBound 90 ;
+                             :severityUpperBound 100 ;
+                             rdfs:label "CVSS Critical on the STONEWORK severity scale"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityHigh
+:cvssSeverityHigh rdf:type owl:NamedIndividual ,
+                           <http://www.w3.org/2004/02/skos/core#Concept> ,
+                           :SeverityLevel ;
+                  <http://www.w3.org/2004/02/skos/core#notation> "HIGH" ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "A CVSS base score from 7.0 to 8.9."@en ;
+                  <http://www.w3.org/2004/02/skos/core#inScheme> :cvssSeverityScheme ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "High"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityHighMapping
+:cvssSeverityHighMapping rdf:type owl:NamedIndividual ,
+                                  :SeverityMapping ;
+                         :hasProvenance :cvssSeveritySpecification ;
+                         :mapsLevel :cvssSeverityHigh ;
+                         :mappingForVersion "3.0" ,
+                                            "3.1" ,
+                                            "4.0" ;
+                         :severityLowerBound 70 ;
+                         :severityUpperBound 89 ;
+                         rdfs:label "CVSS High on the STONEWORK severity scale"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityLow
+:cvssSeverityLow rdf:type owl:NamedIndividual ,
+                          <http://www.w3.org/2004/02/skos/core#Concept> ,
+                          :SeverityLevel ;
+                 <http://www.w3.org/2004/02/skos/core#notation> "LOW" ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "A CVSS base score from 0.1 to 3.9."@en ;
+                 <http://www.w3.org/2004/02/skos/core#inScheme> :cvssSeverityScheme ;
+                 <http://www.w3.org/2004/02/skos/core#prefLabel> "Low"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityLowMapping
+:cvssSeverityLowMapping rdf:type owl:NamedIndividual ,
+                                 :SeverityMapping ;
+                        :hasProvenance :cvssSeveritySpecification ;
+                        :mapsLevel :cvssSeverityLow ;
+                        :mappingForVersion "3.0" ,
+                                           "3.1" ,
+                                           "4.0" ;
+                        :severityLowerBound 1 ;
+                        :severityUpperBound 39 ;
+                        rdfs:label "CVSS Low on the STONEWORK severity scale"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityMedium
+:cvssSeverityMedium rdf:type owl:NamedIndividual ,
+                             <http://www.w3.org/2004/02/skos/core#Concept> ,
+                             :SeverityLevel ;
+                    <http://www.w3.org/2004/02/skos/core#notation> "MEDIUM" ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "A CVSS base score from 4.0 to 6.9."@en ;
+                    <http://www.w3.org/2004/02/skos/core#inScheme> :cvssSeverityScheme ;
+                    <http://www.w3.org/2004/02/skos/core#prefLabel> "Medium"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityMediumMapping
+:cvssSeverityMediumMapping rdf:type owl:NamedIndividual ,
+                                    :SeverityMapping ;
+                           :hasProvenance :cvssSeveritySpecification ;
+                           :mapsLevel :cvssSeverityMedium ;
+                           :mappingForVersion "3.0" ,
+                                              "3.1" ,
+                                              "4.0" ;
+                           :severityLowerBound 40 ;
+                           :severityUpperBound 69 ;
+                           rdfs:label "CVSS Medium on the STONEWORK severity scale"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityNone
+:cvssSeverityNone rdf:type owl:NamedIndividual ,
+                           <http://www.w3.org/2004/02/skos/core#Concept> ,
+                           :SeverityLevel ;
+                  <http://www.w3.org/2004/02/skos/core#notation> "NONE" ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "A CVSS base score of 0.0."@en ;
+                  <http://www.w3.org/2004/02/skos/core#inScheme> :cvssSeverityScheme ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "None"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityNoneMapping
+:cvssSeverityNoneMapping rdf:type owl:NamedIndividual ,
+                                  :SeverityMapping ;
+                         :hasProvenance :cvssSeveritySpecification ;
+                         :mapsLevel :cvssSeverityNone ;
+                         :mappingForVersion "3.0" ,
+                                            "3.1" ,
+                                            "4.0" ;
+                         :severityLowerBound 0 ;
+                         :severityUpperBound 0 ;
+                         rdfs:label "CVSS None on the STONEWORK severity scale"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeverityScheme
+:cvssSeverityScheme rdf:type owl:NamedIndividual ,
+                             <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                    <http://purl.org/dc/terms/title> "CVSS Qualitative Severity Rating Scale"@en ;
+                    <http://purl.org/dc/terms/isPartOf> :categoryScheme ;
+                    <http://purl.org/dc/terms/source> <https://www.first.org/cvss/v3.1/specification-document> ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "CVSS's five qualitative severity ratings, as stonework:SeverityLevel individuals, each mapped to a band on STONEWORK's severity scale by a stonework:SeverityMapping."@en ;
+                    <http://www.w3.org/2004/02/skos/core#prefLabel> "CVSS Qualitative Severity Rating Scale"@en ;
+                    <http://www.w3.org/2004/02/skos/core#scopeNote> "The same five ratings and score ranges in CVSS 3.0, 3.1 and 4.0. A CVSS base score times ten is a point on STONEWORK's scale, and each rating's band is its score range times ten. The ratings sit beside the string stonework:cvssSeverity, which stays."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#cvssSeveritySpecification
+:cvssSeveritySpecification rdf:type owl:NamedIndividual ,
+                                    :Publication ;
+                           :url "https://www.first.org/cvss/v3.1/specification-document"^^xsd:anyURI ;
+                           rdfs:label "CVSS v3.1 Specification Document, section 5: Qualitative Severity Rating Scale"@en ;
+                           <http://www.w3.org/2004/02/skos/core#scopeNote> "The provenance of STONEWORK's CVSS severity mappings: the score ranges are FIRST's, and the bands are those ranges times ten. CVSS 4.0's specification keeps the same ranges."@en .
+
+
 ###  https://cyberterrain.org/ns/stonework#deviationKindMisusedIdentity
 :deviationKindMisusedIdentity rdf:type owl:NamedIndividual ,
                                        <http://www.w3.org/2004/02/skos/core#Concept> ,
@@ -7346,6 +7739,236 @@ rdfs:Class rdf:type owl:Class .
                           <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
                                                                          :deviationKindScheme ;
                           <http://www.w3.org/2004/02/skos/core#prefLabel> "Wrong target"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeApplicationServer
+:deviceTypeApplicationServer rdf:type owl:NamedIndividual ,
+                                      <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                      :DeviceType ;
+                             <http://www.w3.org/2004/02/skos/core#notation> "application-server" ;
+                             rdfs:seeAlso <https://attack.mitre.org/assets/A0008> ;
+                             <http://www.w3.org/2004/02/skos/core#definition> "A server that hosts applications supporting an operation, such as analytics, reporting or alarm management, rather than controlling a process itself."@en ;
+                             <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                            :deviceTypeScheme ;
+                             <http://www.w3.org/2004/02/skos/core#prefLabel> "Application server"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeControlServer
+:deviceTypeControlServer rdf:type owl:NamedIndividual ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                  :DeviceType ;
+                         <http://www.w3.org/2004/02/skos/core#notation> "control-server" ;
+                         rdfs:seeAlso <https://attack.mitre.org/assets/A0007> ;
+                         <http://www.w3.org/2004/02/skos/core#definition> "A server whose software supervises and commands lower-level control devices, such as PLCs and RTUs, over automation protocols, as a SCADA master does."@en ;
+                         <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                        :deviceTypeScheme ;
+                         <http://www.w3.org/2004/02/skos/core#prefLabel> "Control server"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeDCSController
+:deviceTypeDCSController rdf:type owl:NamedIndividual ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                  :DeviceType ;
+                         <http://www.w3.org/2004/02/skos/core#notation> "dcs-controller" ;
+                         rdfs:seeAlso <https://attack.mitre.org/assets/A0017> ;
+                         <http://www.w3.org/2004/02/skos/core#definition> "A controller that manages one part of a continuous process within a larger, networked distributed control system."@en ;
+                         <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                        :deviceTypeScheme ;
+                         <http://www.w3.org/2004/02/skos/core#prefLabel> "DCS controller"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeDataGateway
+:deviceTypeDataGateway rdf:type owl:NamedIndividual ,
+                                <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                :DeviceType ;
+                       <http://www.w3.org/2004/02/skos/core#notation> "data-gateway" ;
+                       rdfs:seeAlso <https://attack.mitre.org/assets/A0009> ;
+                       <http://www.w3.org/2004/02/skos/core#definition> "A device that passes data between systems, networks or protocols, translating, converting, aggregating or mirroring it on the way."@en ;
+                       <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                      :deviceTypeScheme ;
+                       <http://www.w3.org/2004/02/skos/core#prefLabel> "Data gateway"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeDataHistorian
+:deviceTypeDataHistorian rdf:type owl:NamedIndividual ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                  :DeviceType ;
+                         <http://www.w3.org/2004/02/skos/core#notation> "data-historian" ;
+                         rdfs:seeAlso <https://attack.mitre.org/assets/A0006> ;
+                         <http://www.w3.org/2004/02/skos/core#definition> "A system that collects and stores a process's telemetry, events and alarms over time, usually with tools to analyse them."@en ;
+                         <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                        :deviceTypeScheme ;
+                         <http://www.w3.org/2004/02/skos/core#prefLabel> "Data historian"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeFieldIO
+:deviceTypeFieldIO rdf:type owl:NamedIndividual ,
+                            <http://www.w3.org/2004/02/skos/core#Concept> ,
+                            :DeviceType ;
+                   <http://www.w3.org/2004/02/skos/core#notation> "field-io" ;
+                   rdfs:seeAlso <https://attack.mitre.org/assets/A0013> ;
+                   <http://www.w3.org/2004/02/skos/core#definition> "An embedded device that carries sensor input to, or actuator output from, a controller or aggregator."@en ;
+                   <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                  :deviceTypeScheme ;
+                   <http://www.w3.org/2004/02/skos/core#prefLabel> "Field I/O"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeFirewall
+:deviceTypeFirewall rdf:type owl:NamedIndividual ,
+                             <http://www.w3.org/2004/02/skos/core#Concept> ,
+                             :DeviceType ;
+                    <http://www.w3.org/2004/02/skos/core#notation> "firewall" ;
+                    rdfs:seeAlso <https://attack.mitre.org/assets/A0016> ;
+                    <http://www.w3.org/2004/02/skos/core#closeMatch> :infraTypeFirewall ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "A gateway that limits traffic between networks according to a security policy."@en ;
+                    <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                   :deviceTypeScheme ;
+                    <http://www.w3.org/2004/02/skos/core#prefLabel> "Firewall"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeHMI
+:deviceTypeHMI rdf:type owl:NamedIndividual ,
+                        <http://www.w3.org/2004/02/skos/core#Concept> ,
+                        :DeviceType ;
+               <http://www.w3.org/2004/02/skos/core#notation> "hmi" ;
+               rdfs:seeAlso <https://attack.mitre.org/assets/A0002> ;
+               <http://www.w3.org/2004/02/skos/core#definition> "A system through which an operator watches a process and adjusts how it is controlled."@en ;
+               <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                              :deviceTypeScheme ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "Human-machine interface (HMI)"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeIED
+:deviceTypeIED rdf:type owl:NamedIndividual ,
+                        <http://www.w3.org/2004/02/skos/core#Concept> ,
+                        :DeviceType ;
+               <http://www.w3.org/2004/02/skos/core#notation> "ied" ;
+               rdfs:seeAlso <https://attack.mitre.org/assets/A0005> ;
+               <http://www.w3.org/2004/02/skos/core#definition> "A specialised embedded field device, mostly in electric power, that protects, monitors or controls equipment."@en ;
+               <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                              :deviceTypeScheme ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "Intelligent electronic device (IED)"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeJumpHost
+:deviceTypeJumpHost rdf:type owl:NamedIndividual ,
+                             <http://www.w3.org/2004/02/skos/core#Concept> ,
+                             :DeviceType ;
+                    <http://www.w3.org/2004/02/skos/core#notation> "jump-host" ;
+                    rdfs:seeAlso <https://attack.mitre.org/assets/A0012> ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "An intermediary host that users must connect through to reach a protected network or its devices, so that access can be controlled and recorded."@en ;
+                    <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                   :deviceTypeScheme ;
+                    <http://www.w3.org/2004/02/skos/core#prefLabel> "Jump host"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypePAC
+:deviceTypePAC rdf:type owl:NamedIndividual ,
+                        <http://www.w3.org/2004/02/skos/core#Concept> ,
+                        :DeviceType ;
+               <http://www.w3.org/2004/02/skos/core#notation> "pac" ;
+               rdfs:seeAlso <https://attack.mitre.org/assets/A0018> ;
+               <http://www.w3.org/2004/02/skos/core#definition> "A programmable controller for automation that combines logic control with motion, drive or vision control."@en ;
+               <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                              :deviceTypeScheme ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "Programmable automation controller (PAC)"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypePLC
+:deviceTypePLC rdf:type owl:NamedIndividual ,
+                        <http://www.w3.org/2004/02/skos/core#Concept> ,
+                        :DeviceType ;
+               <http://www.w3.org/2004/02/skos/core#notation> "plc" ;
+               rdfs:seeAlso <https://attack.mitre.org/assets/A0003> ;
+               <http://www.w3.org/2004/02/skos/core#definition> "A ruggedised, modular controller that runs logic written for the industrial process it controls."@en ;
+               <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                              :deviceTypeScheme ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "Programmable logic controller (PLC)"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeRTU
+:deviceTypeRTU rdf:type owl:NamedIndividual ,
+                        <http://www.w3.org/2004/02/skos/core#Concept> ,
+                        :DeviceType ;
+               <http://www.w3.org/2004/02/skos/core#notation> "rtu" ;
+               rdfs:seeAlso <https://attack.mitre.org/assets/A0004> ;
+               <http://www.w3.org/2004/02/skos/core#definition> "A device between field devices and control servers that gathers their data and relays commands, often over long distances."@en ;
+               <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                              :deviceTypeScheme ;
+               <http://www.w3.org/2004/02/skos/core#prefLabel> "Remote terminal unit (RTU)"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeRouter
+:deviceTypeRouter rdf:type owl:NamedIndividual ,
+                           <http://www.w3.org/2004/02/skos/core#Concept> ,
+                           :DeviceType ;
+                  <http://www.w3.org/2004/02/skos/core#notation> "router" ;
+                  rdfs:seeAlso <https://attack.mitre.org/assets/A0014> ;
+                  <http://www.w3.org/2004/02/skos/core#closeMatch> :infraTypeRoutersSwitches ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "A network device that forwards packets between networks at layer 3."@en ;
+                  <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                 :deviceTypeScheme ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "Router"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeSafetyController
+:deviceTypeSafetyController rdf:type owl:NamedIndividual ,
+                                     <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                     :DeviceType ;
+                            <http://www.w3.org/2004/02/skos/core#notation> "safety-controller" ;
+                            rdfs:seeAlso <https://attack.mitre.org/assets/A0010> ;
+                            <http://www.w3.org/2004/02/skos/core#definition> "A controller that performs safety functions, such as shutting a process down safely, typically with redundant hardware; part of a safety instrumented system."@en ;
+                            <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                           :deviceTypeScheme ;
+                            <http://www.w3.org/2004/02/skos/core#prefLabel> "Safety controller"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeScheme
+:deviceTypeScheme rdf:type owl:NamedIndividual ,
+                           <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                  <http://purl.org/dc/terms/title> "STONEWORK Device Type Scheme"@en ;
+                  <http://purl.org/dc/terms/isPartOf> :categoryScheme ;
+                  <http://purl.org/dc/terms/source> <https://attack.mitre.org/assets/> ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "The controlled vocabulary of kinds of device or system, by role, covering the assets of MITRE ATT&CK for ICS."@en ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "STONEWORK Device Type Scheme"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeSwitch
+:deviceTypeSwitch rdf:type owl:NamedIndividual ,
+                           <http://www.w3.org/2004/02/skos/core#Concept> ,
+                           :DeviceType ;
+                  <http://www.w3.org/2004/02/skos/core#notation> "switch" ;
+                  rdfs:seeAlso <https://attack.mitre.org/assets/A0015> ;
+                  <http://www.w3.org/2004/02/skos/core#closeMatch> :infraTypeRoutersSwitches ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "A network device that connects endpoints and forwards their traffic within a network segment."@en ;
+                  <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                 :deviceTypeScheme ;
+                  <http://www.w3.org/2004/02/skos/core#prefLabel> "Switch"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeVPNServer
+:deviceTypeVPNServer rdf:type owl:NamedIndividual ,
+                              <http://www.w3.org/2004/02/skos/core#Concept> ,
+                              :DeviceType ;
+                     <http://www.w3.org/2004/02/skos/core#notation> "vpn-server" ;
+                     rdfs:seeAlso <https://attack.mitre.org/assets/A0011> ;
+                     <http://www.w3.org/2004/02/skos/core#definition> "A device or service that terminates encrypted tunnels from remote users or remote sites."@en ;
+                     <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                    :deviceTypeScheme ;
+                     <http://www.w3.org/2004/02/skos/core#prefLabel> "VPN server"@en .
+
+
+###  https://cyberterrain.org/ns/stonework#deviceTypeWorkstation
+:deviceTypeWorkstation rdf:type owl:NamedIndividual ,
+                                <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                :DeviceType ;
+                       <http://www.w3.org/2004/02/skos/core#notation> "workstation" ;
+                       rdfs:seeAlso <https://attack.mitre.org/assets/A0001> ;
+                       <http://www.w3.org/2004/02/skos/core#closeMatch> :infraTypeWorkstation ;
+                       <http://www.w3.org/2004/02/skos/core#definition> "A desktop or laptop computer a person works at; in an industrial setting, an engineer's or operator's computer used to program, configure, maintain or diagnose control devices."@en ;
+                       <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                      :deviceTypeScheme ;
+                       <http://www.w3.org/2004/02/skos/core#prefLabel> "Workstation"@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#emailAuthenticationMethodARC
@@ -7430,7 +8053,20 @@ rdfs:Class rdf:type owl:Class .
                              <http://www.w3.org/2004/02/skos/core#definition> "The execution paused for something more, such as a further authentication step or the user's consent, and continues in another record. Neither a success nor a failure yet."@en ;
                              <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
                                                                             :executionOutcomeScheme ;
-                             <http://www.w3.org/2004/02/skos/core#prefLabel> "Interrupted"@en .
+                             <http://www.w3.org/2004/02/skos/core#prefLabel> "Interrupted"@en ;
+                             <http://www.w3.org/2004/02/skos/core#scopeNote> "A software change waiting for a restart to take effect, such as a patch a patch manager reports as pending restart, is interrupted: it continues when the computer restarts, and its success is a later record. Until then no assessment shows the entity fixed, so it is still affected. The source's own status, such as \"Pending Restart\", is the activity's stonework:outcomeDetail."@en .
+
+
+###  https://cyberterrain.org/ns/stonework#executionOutcomeNotStarted
+:executionOutcomeNotStarted rdf:type owl:NamedIndividual ,
+                                     <http://www.w3.org/2004/02/skos/core#Concept> ,
+                                     :ExecutionOutcome ;
+                            <http://www.w3.org/2004/02/skos/core#notation> "not-started" ;
+                            <http://www.w3.org/2004/02/skos/core#definition> "The execution was due but never began, such as a deployment that expired before it ran, was cancelled, or found its target locked."@en ;
+                            <http://www.w3.org/2004/02/skos/core#inScheme> :categoryScheme ,
+                                                                           :executionOutcomeScheme ;
+                            <http://www.w3.org/2004/02/skos/core#prefLabel> "Not started"@en ;
+                            <http://www.w3.org/2004/02/skos/core#scopeNote> "Distinct from timed out, which ran past its time limit, and from failed, which ran and did not do what it is for. Recorded only when the activity was due on its target: it tells a deployment that never reached a computer from one that failed there."@en .
 
 
 ###  https://cyberterrain.org/ns/stonework#executionOutcomeScheme
