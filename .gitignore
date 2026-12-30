@@ -6,3 +6,5 @@ wp-content/ai1wm-backups/
 .DS_Store
 *.log
 
+# Local's debug page: never deploy it.
+local-xdebuginfo.php
